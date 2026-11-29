@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { useAppSelector } from "@/store/hooks"
 import { useGetPropertyByIdQuery, type PropertyDetailDTO } from "@/store/propertiesApi"
 import { getUpcomingOpenHouses } from "@/utils/formatOpenHouse"
+import { canTrackProperties } from "@/utils/agentProperties"
 import PropertyGallery from "@/components/property/propertyGallery"
 import PropertySummary from "@/components/property/propertySummary"
 import OpenHouseSchedule from "@/components/property/openHouseSchedule"
@@ -96,6 +97,7 @@ function PropertyDetailsContent({ property }: { property: PropertyDetailDTO }) {
             externalId={property.externalId}
             listingUrl={property.listingUrl}
             canSave={role === D.ROLE_USER}
+            canTrack={canTrackProperties(role)}
             openHouseExternalId={effectiveSelectedId}
           />
         </div>

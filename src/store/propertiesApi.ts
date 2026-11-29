@@ -1,9 +1,14 @@
 import { API_BASE_URL } from "@/config/apiBaseUrl"
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react"
-import { myOpenHousesConstants as M, notificationsConstants as N } from "@/common/constants"
+import {
+  agentPropertiesConstants as A,
+  myOpenHousesConstants as M,
+  notificationsConstants as N,
+} from "@/common/constants"
 import { tagsToInvalidate } from "@/utils/myOpenHouses"
 import { shouldRefreshAfter } from "@/utils/notes"
 import { shouldRefreshAfterRead } from "@/utils/notifications"
+import { shouldRefreshAfterRemoval } from "@/utils/agentProperties"
 
 export interface OpenHouseDTO {
   externalId: string
@@ -189,6 +194,37 @@ export interface NotificationsParams {
   pageSize: number
 }
 
+// A property that an agent tracks, as the list endpoint returns it. The property is the snapshot that was
+// stored: it has no thumbnail and no car spaces, and its open houses are the ones still to come. The two
+// numbers are for all time: how many users saved the property, and how many different users added one of
+// its open houses to My Open Houses.
+export interface TrackedPropertyDTO {
+  trackedId: number
+  addedAt: string
+  saveCount: number
+  openHouseInterestCount: number
+  property: PropertySummaryDTO
+}
+
+export interface TrackedPropertiesPageDTO {
+  trackedProperties: TrackedPropertyDTO[]
+  total: number
+  page: number
+  pageSize: number
+}
+
+export interface TrackedPropertiesParams {
+  page: number
+  pageSize: number
+}
+
+// What tracking returns; tracking the same property again returns the existing row
+export interface TrackedPropertyResultDTO {
+  trackedId: number
+  addedAt: string
+  property: PropertySummaryDTO
+}
+
 const baseUrl = API_BASE_URL
 
 const SAVED_PROPERTIES_TAG = "SavedProperties"
@@ -206,7 +242,7 @@ export const propertiesApi = createApi({
     baseUrl,
     credentials: "include",
   }),
-  tagTypes: [SAVED_PROPERTIES_TAG, M.API_TAG, N.API_TAG],
+  tagTypes: [SAVED_PROPERTIES_TAG, M.API_TAG, N.API_TAG, A.API_TAG],
   endpoints: (builder) => ({
     searchProperties: builder.mutation<PropertySummaryDTO[], PropertySearchParams>({
       query: (params) => ({
@@ -335,6 +371,35 @@ export const propertiesApi = createApi({
       transformResponse: (response: { notification: NotificationDTO }) => response.notification,
       invalidatesTags: (_result, error) => (shouldRefreshAfterRead(error) ? [N.API_TAG] : []),
     }),
+
+    // The properties that the agent tracks (AGENT accounts only)
+    getTrackedProperties: builder.query<TrackedPropertiesPageDTO, TrackedPropertiesParams>({
+      query: ({ page, pageSize }) => ({
+        url: "/agent/my-properties",
+        params: { page, pageSize },
+      }),
+      providesTags: [A.API_TAG],
+    }),
+
+    trackProperty: builder.mutation<TrackedPropertyResultDTO, string>({
+      query: (externalId) => ({
+        url: "/agent/my-properties",
+        method: "POST",
+        body: { externalId },
+      }),
+      transformResponse: (response: { trackedProperty: TrackedPropertyResultDTO }) =>
+        response.trackedProperty,
+      invalidatesTags: [A.API_TAG],
+    }),
+
+    // A 404 means the row is gone already, so the list is asked for again then as well
+    removeTrackedProperty: builder.mutation<void, number>({
+      query: (trackedId) => ({
+        url: `/agent/my-properties/${trackedId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: (_result, error) => (shouldRefreshAfterRemoval(error) ? [A.API_TAG] : []),
+    }),
   }),
 })
 
@@ -353,4 +418,7 @@ export const {
   useDeleteNoteMutation,
   useGetNotificationsQuery,
   useMarkNotificationReadMutation,
+  useGetTrackedPropertiesQuery,
+  useTrackPropertyMutation,
+  useRemoveTrackedPropertyMutation,
 } = propertiesApi

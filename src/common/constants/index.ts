@@ -8,3 +8,4 @@ export { SAVEDPROPERTIES_CONSTANTS as savedPropertiesConstants } from './savedPr
 export { MYOPENHOUSES_CONSTANTS as myOpenHousesConstants } from './myOpenHousesConstant';
 export { NOTES_CONSTANTS as notesConstants } from './notesConstant';
 export { NOTIFICATIONS_CONSTANTS as notificationsConstants } from './notificationsConstant';
+export { AGENT_PROPERTIES_CONSTANTS as agentPropertiesConstants } from './agentPropertiesConstant';

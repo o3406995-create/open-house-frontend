@@ -11,15 +11,9 @@ import NotificationBell from '@/components/notifications/notificationBell'
 import ContentLayout from '@/layouts/contentLayout'
 import { authApi } from '@/api/auth'
 import TimeZoneReporter from '@/components/timeZoneReporter'
+import { navItemsFor } from '@/utils/navItems'
 import { navbarConstants as C, searchPageConstants as S } from '@/common/constants'
 import './App.css'
-
-const NAV_ITEMS = [
-  { to: '/', label: C.NAV_SEARCH, end: true },
-  { to: '/agents', label: C.NAV_FIND_AGENTS, end: false },
-  { to: '/my-open-houses', label: C.NAV_MY_OPEN_HOUSES, end: false },
-  { to: '/saved-properties', label: C.NAV_SAVED_PROPERTIES, end: false },
-]
 
 interface UserActionsProps {
   userName: string | null
@@ -64,6 +58,8 @@ function App() {
   const navigate = useNavigate()
   const location = useLocation()
   const user = useAppSelector((state) => state.auth.user)
+  // The links of the bar depend on the kind of account (an agent has its own list of properties)
+  const navItems = navItemsFor(user?.role)
 
   // Loads the current session; authSlice stores the user when this succeeds
   useGetCurrentUserQuery()
@@ -109,7 +105,7 @@ function App() {
             aria-label={C.MOBILE_NAV_LABEL}
             className="hidden items-center justify-between md:flex md:w-[360px] lg:w-[650px] xl:w-[800px]"
           >
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -159,7 +155,7 @@ function App() {
           <div id={C.MOBILE_MENU_ID} className="border-t border-slate-200 px-6 py-3 md:hidden">
             <nav aria-label={C.MOBILE_NAV_LABEL}>
               <ul className="space-y-1">
-                {NAV_ITEMS.map((item) => (
+                {navItems.map((item) => (
                   <li key={item.to}>
                     <NavLink
                       to={item.to}

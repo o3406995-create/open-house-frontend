@@ -1,12 +1,15 @@
 import { ExternalLink } from "lucide-react"
 import AddOpenHouseButton from "./addOpenHouseButton"
 import SavePropertyButton from "./savePropertyButton"
+import TrackPropertyButton from "@/components/agentProperties/trackPropertyButton"
 import { propertyDetailsConstants as D } from "@/common/constants"
 
 interface PropertyActionsProps {
   externalId: string
   listingUrl: string | null
   canSave: boolean
+  // An agent tracks a property (for its figures) where a user saves it
+  canTrack?: boolean
   // The open house chosen in the schedule; null when there is none to choose
   openHouseExternalId: string | null
 }
@@ -15,6 +18,7 @@ export default function PropertyActions({
   externalId,
   listingUrl,
   canSave,
+  canTrack = false,
   openHouseExternalId,
 }: PropertyActionsProps) {
   return (
@@ -27,6 +31,7 @@ export default function PropertyActions({
         />
       )}
       {canSave && <SavePropertyButton externalId={externalId} />}
+      {canTrack && <TrackPropertyButton externalId={externalId} />}
       {listingUrl && (
         <a
           href={listingUrl}

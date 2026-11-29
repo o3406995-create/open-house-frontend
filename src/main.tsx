@@ -14,8 +14,13 @@ import FindAgents from './pages/FindAgents.tsx'
 import MyOpenHouses from './pages/MyOpenHouses.tsx'
 import SavedProperties from './pages/SavedProperties.tsx'
 import Notifications from './pages/Notifications.tsx'
+import MyProperties from './pages/MyProperties.tsx'
 import ProtectedRoute from './components/ProtectedRoute.tsx'
-import { notificationsConstants as N, propertyDetailsConstants as D } from '@/common/constants'
+import {
+  agentPropertiesConstants as A,
+  notificationsConstants as N,
+  propertyDetailsConstants as D,
+} from '@/common/constants'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -68,6 +73,14 @@ createRoot(document.getElementById('root')!).render(
               element={
                 <ProtectedRoute>
                   <Notifications />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={A.ROUTE_PATTERN}
+              element={
+                <ProtectedRoute>
+                  <MyProperties />
                 </ProtectedRoute>
               }
             />

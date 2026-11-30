@@ -160,10 +160,10 @@ describe("TrackedPropertyRow", () => {
     expect(container.querySelector("img")).toBeNull()
   })
 
-  it("has the analytics as a button that cannot be used yet", () => {
+  it("links to the analytics of the row", () => {
     renderRow()
 
-    expect(screen.getByRole("button", { name: /Analytics/ })).toBeDisabled()
+    expect(screen.getByRole("link", { name: A.ANALYTICS })).toHaveAttribute("href", "/my-properties/12/analytics")
   })
 
   it("calls onRemove with the id of the row", async () => {

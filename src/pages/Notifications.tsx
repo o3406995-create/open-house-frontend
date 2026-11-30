@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import MessageCard from "@/components/messageCard"
+import ListSkeleton from "@/components/listSkeleton"
+import PaginationBar from "@/components/paginationBar"
 import NotificationRow from "@/components/notifications/notificationRow"
 import { useAppSelector } from "@/store/hooks"
 import { useGetNotificationsQuery, useMarkNotificationReadMutation } from "@/store/propertiesApi"
@@ -12,26 +13,6 @@ import {
   totalPagesOf,
 } from "@/utils/notifications"
 import { notificationsConstants as N } from "@/common/constants"
-
-function ListSkeleton() {
-  return (
-    <div
-      role="status"
-      aria-label={N.LOADING_LABEL}
-      className="animate-pulse divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white"
-    >
-      {[0, 1, 2].map((key) => (
-        <div key={key} className="flex items-center gap-4 p-4">
-          <div className="h-4 w-4 rounded-full bg-slate-200" />
-          <div className="flex-1 space-y-2">
-            <div className="h-4 w-2/3 rounded bg-slate-200" />
-            <div className="h-3 w-1/3 rounded bg-slate-200" />
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
 
 export default function Notifications() {
   const role = useAppSelector((state) => state.auth.user?.role)
@@ -78,7 +59,7 @@ export default function Notifications() {
   if (!allowed) {
     body = <MessageCard title={N.NOT_AVAILABLE_TITLE} body={N.NOT_AVAILABLE_BODY} />
   } else if (isLoading) {
-    body = <ListSkeleton />
+    body = <ListSkeleton label={N.LOADING_LABEL} leading="dot" />
   } else if (data) {
     if (data.total === 0) {
       body = <MessageCard title={N.EMPTY_TITLE} body={N.EMPTY_BODY} />
@@ -109,36 +90,16 @@ export default function Notifications() {
             ))}
           </ul>
 
-          <nav
-            aria-label={N.PAGINATION_LABEL}
-            className="mt-4 flex items-center justify-between gap-3"
-          >
-            <p className="text-sm text-slate-500" aria-live="polite">
-              {N.PAGE_STATUS(from, to, data.total)}
-            </p>
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={data.page <= 1 || changingPage}
-                onClick={() => setPage(data.page - 1)}
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                {N.PREVIOUS}
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={data.page >= totalPages || changingPage}
-                onClick={() => setPage(data.page + 1)}
-              >
-                {N.NEXT}
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </div>
-          </nav>
+          <PaginationBar
+            label={N.PAGINATION_LABEL}
+            status={N.PAGE_STATUS(from, to, data.total)}
+            page={data.page}
+            totalPages={totalPages}
+            busy={changingPage}
+            onPageChange={setPage}
+            previousLabel={N.PREVIOUS}
+            nextLabel={N.NEXT}
+          />
         </>
       )
     }

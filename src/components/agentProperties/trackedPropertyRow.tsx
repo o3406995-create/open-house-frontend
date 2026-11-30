@@ -2,7 +2,6 @@ import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
 import { Bath, BedDouble, CalendarDays, Car, ImageOff, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import ComingSoonButton from "@/components/property/comingSoonButton"
 import type { TrackedPropertyDTO } from "@/store/propertiesApi"
 import {
   formatOpenHouseDate,
@@ -11,6 +10,7 @@ import {
   isOpenHouseToday,
 } from "@/utils/formatOpenHouse"
 import {
+  agentAnalyticsConstants as AN,
   agentPropertiesConstants as A,
   propertyDetailsConstants as D,
   savedPropertiesConstants as S,
@@ -129,9 +129,9 @@ export default function TrackedPropertyRow({
           <Link to={S.PROPERTY_ROUTE(property.externalId)} className={DETAILS_CLASS}>
             {A.VIEW_DETAILS}
           </Link>
-          <div className="w-40">
-            <ComingSoonButton label={A.ANALYTICS} />
-          </div>
+          <Link to={AN.ROUTE(item.trackedId)} className={DETAILS_CLASS}>
+            {A.ANALYTICS}
+          </Link>
           <Button
             type="button"
             variant="ghost"

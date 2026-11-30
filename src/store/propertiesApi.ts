@@ -1,6 +1,7 @@
 import { API_BASE_URL } from "@/config/apiBaseUrl"
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react"
 import {
+  agentAnalyticsConstants as AN,
   agentPropertiesConstants as A,
   myOpenHousesConstants as M,
   notificationsConstants as N,
@@ -225,6 +226,52 @@ export interface TrackedPropertyResultDTO {
   property: PropertySummaryDTO
 }
 
+// The figures of one tracked property for a period (AGENT accounts only). Only numbers: never a user.
+export type AnalyticsPeriod = (typeof AN.PERIODS)[number]
+
+export type TrendGranularity = "week" | "month"
+
+export interface AnalyticsFigureDTO {
+  // In the period that was asked for, and since the beginning
+  inPeriod: number
+  allTime: number
+}
+
+// An open house of the property and how many users added it to My Open Houses
+export interface AnalyticsOpenHouseDTO extends OpenHouseDTO {
+  interestCount: number
+}
+
+// A week (it begins on Monday) or a month, in UTC. partial is true for the first one when the period begins
+// inside it and for the last one, which is still going on. The saves of the buckets add up to the saves of
+// the period; the users of the buckets do not add up to the users of the period (a user counts in each bucket).
+export interface TrendBucketDTO {
+  start: string
+  partial: boolean
+  saves: number
+  openHouseInterest: number
+}
+
+export interface AgentAnalyticsDTO {
+  trackedId: number
+  period: AnalyticsPeriod
+  from: string
+  to: string
+  // What the figures are; it is to be shown with them
+  basis: string
+  property: PropertySummaryDTO
+  saves: AnalyticsFigureDTO
+  openHouseInterest: AnalyticsFigureDTO
+  upcoming: AnalyticsOpenHouseDTO[]
+  history: AnalyticsOpenHouseDTO[]
+  trend: { granularity: TrendGranularity; buckets: TrendBucketDTO[] }
+}
+
+export interface AgentAnalyticsParams {
+  trackedId: number
+  period: AnalyticsPeriod
+}
+
 const baseUrl = API_BASE_URL
 
 const SAVED_PROPERTIES_TAG = "SavedProperties"
@@ -400,6 +447,15 @@ export const propertiesApi = createApi({
       }),
       invalidatesTags: (_result, error) => (shouldRefreshAfterRemoval(error) ? [A.API_TAG] : []),
     }),
+
+    // The figures of one tracked property for a period. A 404 means the row is gone or is not the agent's.
+    getTrackedAnalytics: builder.query<AgentAnalyticsDTO, AgentAnalyticsParams>({
+      query: ({ trackedId, period }) => ({
+        url: `/agent/my-properties/${trackedId}/analytics`,
+        params: { period },
+      }),
+      providesTags: [A.API_TAG],
+    }),
   }),
 })
 
@@ -421,4 +477,5 @@ export const {
   useGetTrackedPropertiesQuery,
   useTrackPropertyMutation,
   useRemoveTrackedPropertyMutation,
+  useGetTrackedAnalyticsQuery,
 } = propertiesApi

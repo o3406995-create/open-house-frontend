@@ -1,7 +1,10 @@
 import { useState, type ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import ListSkeleton from "@/components/listSkeleton"
+import MessageCard from "@/components/messageCard"
+import PaginationBar from "@/components/paginationBar"
+import { errorStatus } from "@/utils/errorStatus"
 import SavedPropertyRow from "@/components/property/savedPropertyRow"
 import NoteEditor from "@/components/notes/noteEditor"
 import { savedPropertyTarget } from "@/utils/notes"
@@ -14,58 +17,6 @@ import {
 
 const PRIMARY_LINK_CLASS =
   "inline-flex h-9 items-center justify-center rounded-lg bg-blue-600 px-4 text-sm font-medium text-white hover:bg-blue-700"
-
-function errorStatus(error: unknown): number | null {
-  if (
-    typeof error === "object" &&
-    error !== null &&
-    "status" in error &&
-    typeof error.status === "number"
-  ) {
-    return error.status
-  }
-  return null
-}
-
-interface MessageCardProps {
-  title: string
-  body?: string
-  alert?: boolean
-  children?: ReactNode
-}
-
-function MessageCard({ title, body, alert = false, children }: MessageCardProps) {
-  return (
-    <div
-      role={alert ? "alert" : "status"}
-      className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
-    >
-      <p className="text-lg font-semibold text-slate-900">{title}</p>
-      {body && <p className="max-w-md text-sm text-slate-500">{body}</p>}
-      {children}
-    </div>
-  )
-}
-
-function ListSkeleton() {
-  return (
-    <div
-      role="status"
-      aria-label={C.LOADING_LABEL}
-      className="animate-pulse divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white"
-    >
-      {[0, 1, 2].map((key) => (
-        <div key={key} className="flex items-center gap-4 p-4">
-          <div className="h-14 w-20 rounded-lg bg-slate-200" />
-          <div className="flex-1 space-y-2">
-            <div className="h-4 w-1/2 rounded bg-slate-200" />
-            <div className="h-3 w-1/3 rounded bg-slate-200" />
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
 
 export default function SavedProperties() {
   const [page, setPage] = useState(1)
@@ -97,7 +48,7 @@ export default function SavedProperties() {
 
   let body: ReactNode
   if (isLoading) {
-    body = <ListSkeleton />
+    body = <ListSkeleton label={C.LOADING_LABEL} />
   } else if (data) {
     if (data.total === 0) {
       body = (
@@ -142,34 +93,16 @@ export default function SavedProperties() {
           </ul>
 
           {totalPages > 1 && (
-            <nav
-              aria-label={C.PAGINATION_LABEL}
-              className="mt-4 flex items-center justify-between text-sm text-slate-600"
-            >
-              <span>{C.PAGE_RANGE(from, to, data.total)}</span>
-              <div className="flex gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={page <= 1 || isFetching}
-                  onClick={() => setPage(page - 1)}
-                >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                  {C.PREVIOUS}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={page >= totalPages || isFetching}
-                  onClick={() => setPage(page + 1)}
-                >
-                  {C.NEXT}
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
-              </div>
-            </nav>
+            <PaginationBar
+              label={C.PAGINATION_LABEL}
+              status={C.PAGE_RANGE(from, to, data.total)}
+              page={page}
+              totalPages={totalPages}
+              busy={isFetching}
+              onPageChange={setPage}
+              previousLabel={C.PREVIOUS}
+              nextLabel={C.NEXT}
+            />
           )}
         </>
       )

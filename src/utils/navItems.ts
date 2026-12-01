@@ -1,4 +1,4 @@
-import { agentPropertiesConstants as A, navbarConstants as C } from "@/common/constants"
+import { agentProfileEditConstants as P, agentPropertiesConstants as A, navbarConstants as C } from "@/common/constants"
 import { canTrackProperties } from "@/utils/agentProperties"
 
 export interface NavItem {
@@ -16,11 +16,12 @@ const SAVED_PROPERTIES: NavItem = {
   end: false,
 }
 const MY_PROPERTIES: NavItem = { to: A.ROUTE, label: A.NAV_LABEL, end: false }
+const MY_PROFILE: NavItem = { to: P.ROUTE, label: P.NAV_LABEL, end: false }
 
 // The links of the navigation bar for the kind of account. An agent has no saved properties and no
-// My Open Houses (those pages are for users), and has the list of the properties that it tracks.
+// My Open Houses (those pages are for users), and has the list of the properties that it tracks and its own profile.
 export function navItemsFor(role: string | null | undefined): NavItem[] {
-  if (canTrackProperties(role)) return [SEARCH, FIND_AGENTS, MY_PROPERTIES]
+  if (canTrackProperties(role)) return [SEARCH, FIND_AGENTS, MY_PROPERTIES, MY_PROFILE]
 
   return [SEARCH, FIND_AGENTS, MY_OPEN_HOUSES, SAVED_PROPERTIES]
 }

@@ -27,6 +27,7 @@ export default function AgentAvatar({ name, imageUrl, size = "sm" }: AgentAvatar
       <img
         src={src}
         alt={C.AGENT_PHOTO_ALT(name)}
+        referrerPolicy="no-referrer"
         className={`${box} shrink-0 rounded-full object-cover`}
         onError={() => setFailedSrc(src)}
       />

@@ -17,17 +17,18 @@ const SIZES = {
 // The picture of an agent, or the first letters of the name. The picture is data from outside: it is shown only when
 // its address is http or https, and the letters take its place when it cannot be loaded.
 export default function AgentAvatar({ name, imageUrl, size = "sm" }: AgentAvatarProps) {
-  const [failed, setFailed] = useState(false)
+  // The address that could not be loaded, so that a picture with another address gets its own try
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const src = toSafeWebHref(imageUrl)
   const box = SIZES[size]
 
-  if (src && !failed) {
+  if (src && failedSrc !== src) {
     return (
       <img
         src={src}
         alt={C.AGENT_PHOTO_ALT(name)}
         className={`${box} shrink-0 rounded-full object-cover`}
-        onError={() => setFailed(true)}
+        onError={() => setFailedSrc(src)}
       />
     )
   }

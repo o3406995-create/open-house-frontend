@@ -11,3 +11,4 @@ export { NOTIFICATIONS_CONSTANTS as notificationsConstants } from './notificatio
 export { AGENT_PROPERTIES_CONSTANTS as agentPropertiesConstants } from './agentPropertiesConstant';
 export { AGENT_ANALYTICS_CONSTANTS as agentAnalyticsConstants } from './agentAnalyticsConstant';
 export { AGENT_DIRECTORY_CONSTANTS as agentDirectoryConstants } from './agentDirectoryConstant';
+export { AGENT_PROFILE_EDIT_CONSTANTS as agentProfileEditConstants } from './agentProfileEditConstant';

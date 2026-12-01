@@ -52,9 +52,11 @@ export default function ProfileEditor({ profile }: ProfileEditorProps) {
   const [notice, setNotice] = useState<Notice | null>(null)
   // How many saves worked: the picker of the agency starts again after each, so that it shows the agency that the agent has now
   const [saves, setSaves] = useState(0)
+  // The picture that is shown. It takes the address of the box when the box loses focus, not on every key, so that an address
+  // that is half typed is never asked for
+  const [preview, setPreview] = useState((profile.profileImage ?? "").trim())
 
   const changed = hasChanges(form, toProfileForm(saved), change)
-  const image = form.profileImage.trim()
 
   const clear = (field: FieldName) => {
     setErrors((current) => {
@@ -89,6 +91,7 @@ export default function ProfileEditor({ profile }: ProfileEditorProps) {
 
       setSaved(result)
       setForm(toProfileForm(result))
+      setPreview((result.profileImage ?? "").trim())
       setChange(KEEP_AGENCY)
       setSaves((count) => count + 1)
       setErrors({})
@@ -114,146 +117,149 @@ export default function ProfileEditor({ profile }: ProfileEditorProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-6">
-      <section aria-label={E.ACCOUNT_TITLE} className={CARD}>
-        <h2 className={HEADING}>{E.ACCOUNT_TITLE}</h2>
-        <div className="mt-4 space-y-4">
-          <FieldRow id="profile-login" label={E.LOGIN_EMAIL_LABEL} help={E.LOGIN_EMAIL_HELP}>
-            <Input id="profile-login" value={saved.email} readOnly />
-          </FieldRow>
-          <FieldRow id="profile-license" label={E.LICENSE_LABEL} help={E.LICENSE_HELP}>
-            <Input id="profile-license" value={saved.licenseNumber} readOnly />
-          </FieldRow>
-        </div>
-      </section>
+    <form onSubmit={handleSubmit} noValidate>
+      <fieldset disabled={saving} className="min-w-0 space-y-6">
+        <section aria-label={E.ACCOUNT_TITLE} className={CARD}>
+          <h2 className={HEADING}>{E.ACCOUNT_TITLE}</h2>
+          <div className="mt-4 space-y-4">
+            <FieldRow id="profile-login" label={E.LOGIN_EMAIL_LABEL} help={E.LOGIN_EMAIL_HELP}>
+              <Input id="profile-login" value={saved.email} readOnly />
+            </FieldRow>
+            <FieldRow id="profile-license" label={E.LICENSE_LABEL} help={E.LICENSE_HELP}>
+              <Input id="profile-license" value={saved.licenseNumber} readOnly />
+            </FieldRow>
+          </div>
+        </section>
 
-      <section aria-label={E.DETAILS_TITLE} className={CARD}>
-        <div className="flex items-center justify-between gap-4">
-          <h2 className={HEADING}>{E.DETAILS_TITLE}</h2>
-          {saved.published && (
-            <Link to={D.DETAIL_ROUTE(saved.agentId)} className="text-sm font-medium text-blue-600 hover:underline">
-              {E.VIEW_PUBLIC}
-            </Link>
+        <section aria-label={E.DETAILS_TITLE} className={CARD}>
+          <div className="flex items-center justify-between gap-4">
+            <h2 className={HEADING}>{E.DETAILS_TITLE}</h2>
+            {saved.published && (
+              <Link to={D.DETAIL_ROUTE(saved.agentId)} className="text-sm font-medium text-blue-600 hover:underline">
+                {E.VIEW_PUBLIC}
+              </Link>
+            )}
+          </div>
+
+          <div className="mt-4 space-y-4">
+            <AgentAvatar name={form.name} imageUrl={preview === "" ? null : preview} size="lg" />
+
+            <FieldRow id="profile-name" label={E.NAME_LABEL} error={errors.name}>
+              <Input
+                id="profile-name"
+                value={form.name}
+                onChange={(event) => setField("name", event.target.value)}
+                aria-invalid={Boolean(errors.name)}
+              />
+            </FieldRow>
+            <FieldRow id="profile-phone" label={E.PHONE_LABEL} error={errors.phone}>
+              <Input
+                id="profile-phone"
+                value={form.phone}
+                onChange={(event) => setField("phone", event.target.value)}
+                aria-invalid={Boolean(errors.phone)}
+              />
+            </FieldRow>
+            <FieldRow
+              id="profile-contact-email"
+              label={E.CONTACT_EMAIL_LABEL}
+              help={E.CONTACT_EMAIL_HELP}
+              error={errors.contactEmail}
+            >
+              <Input
+                id="profile-contact-email"
+                value={form.contactEmail}
+                onChange={(event) => setField("contactEmail", event.target.value)}
+                aria-invalid={Boolean(errors.contactEmail)}
+              />
+            </FieldRow>
+            <FieldRow
+              id="profile-bio"
+              label={E.BIO_LABEL}
+              help={E.BIO_COUNT(form.bio.length, E.BIO_MAX_LENGTH)}
+              error={errors.bio}
+            >
+              <textarea
+                id="profile-bio"
+                value={form.bio}
+                onChange={(event) => setField("bio", event.target.value)}
+                aria-invalid={Boolean(errors.bio)}
+                className={TEXTAREA_CLASS}
+              />
+            </FieldRow>
+            <FieldRow id="profile-image" label={E.IMAGE_LABEL} help={E.IMAGE_HELP} error={errors.profileImage}>
+              <Input
+                id="profile-image"
+                value={form.profileImage}
+                onChange={(event) => setField("profileImage", event.target.value)}
+                onBlur={() => setPreview(form.profileImage.trim())}
+                aria-invalid={Boolean(errors.profileImage)}
+              />
+            </FieldRow>
+            <FieldRow id="profile-website" label={E.WEBSITE_LABEL} error={errors.website}>
+              <Input
+                id="profile-website"
+                value={form.website}
+                onChange={(event) => setField("website", event.target.value)}
+                aria-invalid={Boolean(errors.website)}
+              />
+            </FieldRow>
+
+            <div>
+              <label className="flex items-center gap-2 text-sm font-medium text-slate-900">
+                <input
+                  type="checkbox"
+                  checked={form.published}
+                  onChange={(event) => setField("published", event.target.checked)}
+                />
+                {E.PUBLISHED_LABEL}
+              </label>
+              <p className="mt-1 text-xs text-slate-500">{form.published ? E.PUBLISHED_ON : E.PUBLISHED_OFF}</p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label={E.AREAS_TITLE} className={CARD}>
+          <h2 className={HEADING}>{E.AREAS_TITLE}</h2>
+          <p className="mb-3 mt-1 text-xs text-slate-500">{E.AREAS_HELP}</p>
+          <AreaEditor
+            areas={form.serviceAreas}
+            onChange={(next) => setField("serviceAreas", next)}
+            error={errors.serviceAreas}
+          />
+        </section>
+
+        <section aria-label={E.AGENCY_TITLE} className={CARD}>
+          <h2 className={`mb-3 ${HEADING}`}>{E.AGENCY_TITLE}</h2>
+          <AgencyPicker
+            key={saves}
+            current={saved.agency}
+            change={change}
+            onChange={(next) => {
+              setChange(next)
+              clear("agency")
+              setNotice(null)
+            }}
+            error={errors.agency}
+          />
+        </section>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={saving || !changed}>
+            {saving ? E.SAVING : E.SAVE}
+          </Button>
+          {notice?.kind === "saved" && (
+            <p role="status" className="text-sm text-green-700">
+              {E.SAVED}
+            </p>
+          )}
+          {notice?.kind === "error" && (
+            <p role="alert" className="text-sm text-red-600">
+              {notice.text}
+            </p>
           )}
         </div>
-
-        <div className="mt-4 space-y-4">
-          <AgentAvatar name={form.name} imageUrl={image === "" ? null : image} size="lg" />
-
-          <FieldRow id="profile-name" label={E.NAME_LABEL} error={errors.name}>
-            <Input
-              id="profile-name"
-              value={form.name}
-              onChange={(event) => setField("name", event.target.value)}
-              aria-invalid={Boolean(errors.name)}
-            />
-          </FieldRow>
-          <FieldRow id="profile-phone" label={E.PHONE_LABEL} error={errors.phone}>
-            <Input
-              id="profile-phone"
-              value={form.phone}
-              onChange={(event) => setField("phone", event.target.value)}
-              aria-invalid={Boolean(errors.phone)}
-            />
-          </FieldRow>
-          <FieldRow
-            id="profile-contact-email"
-            label={E.CONTACT_EMAIL_LABEL}
-            help={E.CONTACT_EMAIL_HELP}
-            error={errors.contactEmail}
-          >
-            <Input
-              id="profile-contact-email"
-              value={form.contactEmail}
-              onChange={(event) => setField("contactEmail", event.target.value)}
-              aria-invalid={Boolean(errors.contactEmail)}
-            />
-          </FieldRow>
-          <FieldRow
-            id="profile-bio"
-            label={E.BIO_LABEL}
-            help={E.BIO_COUNT(form.bio.length, E.BIO_MAX_LENGTH)}
-            error={errors.bio}
-          >
-            <textarea
-              id="profile-bio"
-              value={form.bio}
-              onChange={(event) => setField("bio", event.target.value)}
-              aria-invalid={Boolean(errors.bio)}
-              className={TEXTAREA_CLASS}
-            />
-          </FieldRow>
-          <FieldRow id="profile-image" label={E.IMAGE_LABEL} help={E.IMAGE_HELP} error={errors.profileImage}>
-            <Input
-              id="profile-image"
-              value={form.profileImage}
-              onChange={(event) => setField("profileImage", event.target.value)}
-              aria-invalid={Boolean(errors.profileImage)}
-            />
-          </FieldRow>
-          <FieldRow id="profile-website" label={E.WEBSITE_LABEL} error={errors.website}>
-            <Input
-              id="profile-website"
-              value={form.website}
-              onChange={(event) => setField("website", event.target.value)}
-              aria-invalid={Boolean(errors.website)}
-            />
-          </FieldRow>
-
-          <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-slate-900">
-              <input
-                type="checkbox"
-                checked={form.published}
-                onChange={(event) => setField("published", event.target.checked)}
-              />
-              {E.PUBLISHED_LABEL}
-            </label>
-            <p className="mt-1 text-xs text-slate-500">{form.published ? E.PUBLISHED_ON : E.PUBLISHED_OFF}</p>
-          </div>
-        </div>
-      </section>
-
-      <section aria-label={E.AREAS_TITLE} className={CARD}>
-        <h2 className={HEADING}>{E.AREAS_TITLE}</h2>
-        <p className="mb-3 mt-1 text-xs text-slate-500">{E.AREAS_HELP}</p>
-        <AreaEditor
-          areas={form.serviceAreas}
-          onChange={(next) => setField("serviceAreas", next)}
-          error={errors.serviceAreas}
-        />
-      </section>
-
-      <section aria-label={E.AGENCY_TITLE} className={CARD}>
-        <h2 className={`mb-3 ${HEADING}`}>{E.AGENCY_TITLE}</h2>
-        <AgencyPicker
-          key={saves}
-          current={saved.agency}
-          change={change}
-          onChange={(next) => {
-            setChange(next)
-            clear("agency")
-            setNotice(null)
-          }}
-          error={errors.agency}
-        />
-      </section>
-
-      <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={saving || !changed}>
-          {saving ? E.SAVING : E.SAVE}
-        </Button>
-        {notice?.kind === "saved" && (
-          <p role="status" className="text-sm text-green-700">
-            {E.SAVED}
-          </p>
-        )}
-        {notice?.kind === "error" && (
-          <p role="alert" className="text-sm text-red-600">
-            {notice.text}
-          </p>
-        )}
-      </div>
+      </fieldset>
     </form>
   )
 }

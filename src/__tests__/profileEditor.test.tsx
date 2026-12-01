@@ -337,13 +337,15 @@ describe("ProfileEditor: after the save", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument()
   })
 
-  it("shows that it is saving, and locks the button, while the save goes on", async () => {
+  it("shows that it is saving, and locks the button and the boxes, while the save goes on", () => {
     mockSaving.mockReturnValue(true)
     show()
 
-    await retype(E.NAME_LABEL, "Blair Agent")
-
     expect(screen.getByRole("button", { name: E.SAVING })).toBeDisabled()
+    expect(field(E.NAME_LABEL)).toBeDisabled()
+    expect(field(E.BIO_LABEL)).toBeDisabled()
+    expect(published()).toBeDisabled()
+    expect(screen.getByRole("button", { name: E.AGENCY_CHANGE })).toBeDisabled()
   })
 })
 
@@ -482,5 +484,31 @@ describe("ProfileEditor: the areas and the agency", () => {
 
     expect(mockUpdate).not.toHaveBeenCalled()
     expect(screen.getByText(E.AGENCY_NAME_ERROR)).toBeInTheDocument()
+  })
+})
+
+describe("ProfileEditor: the photo preview", () => {
+  const photo = () => screen.getByRole("img", { name: D.AGENT_PHOTO_ALT("Alex Agent") })
+
+  it("keeps the picture that there is while a new address is typed, and takes the new one when the box loses focus", async () => {
+    show()
+
+    await retype(E.IMAGE_LABEL, "https://example.com/b.jpg")
+    expect(photo()).toHaveAttribute("src", "https://example.com/a.jpg")
+
+    await userEvent.tab()
+
+    expect(photo()).toHaveAttribute("src", "https://example.com/b.jpg")
+  })
+
+  it("shows the picture that the server answered after a save", async () => {
+    mockUpdate.mockReturnValue(answers({ ...PROFILE, profileImage: "https://example.com/c.jpg" }))
+    show()
+
+    await retype(E.IMAGE_LABEL, "https://example.com/b.jpg")
+    await userEvent.click(saveButton())
+    await screen.findByRole("status")
+
+    expect(photo()).toHaveAttribute("src", "https://example.com/c.jpg")
   })
 })

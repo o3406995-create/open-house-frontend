@@ -58,3 +58,11 @@ describe("AgentAvatar", () => {
     expect(screen.getByText("AA")).toBeInTheDocument()
   })
 })
+
+describe("AgentAvatar: the picture request", () => {
+  it("asks for the picture without telling its host which page it is on", () => {
+    render(<AgentAvatar name="Alex Agent" imageUrl={A} />)
+
+    expect(photo("Alex Agent")).toHaveAttribute("referrerpolicy", "no-referrer")
+  })
+})

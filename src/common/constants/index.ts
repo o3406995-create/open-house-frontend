@@ -10,3 +10,4 @@ export { NOTES_CONSTANTS as notesConstants } from './notesConstant';
 export { NOTIFICATIONS_CONSTANTS as notificationsConstants } from './notificationsConstant';
 export { AGENT_PROPERTIES_CONSTANTS as agentPropertiesConstants } from './agentPropertiesConstant';
 export { AGENT_ANALYTICS_CONSTANTS as agentAnalyticsConstants } from './agentAnalyticsConstant';
+export { AGENT_DIRECTORY_CONSTANTS as agentDirectoryConstants } from './agentDirectoryConstant';

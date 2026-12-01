@@ -1,13 +1,15 @@
 import { useJsApiLoader } from "@react-google-maps/api"
-import { Users } from "lucide-react"
 import type { PropertySummaryDTO } from "@/store/propertiesApi"
-import { searchPageConstants as C } from "@/common/constants"
+import { agentDirectoryConstants as D, searchPageConstants as C } from "@/common/constants"
+import FindAgentsLink from "./findAgentsLink"
 import MapView from "./mapView"
 
 interface mapPlaceholderProps {
   properties: PropertySummaryDTO[]
   center?: { lat: number; lng: number }
   radiusMeters?: number
+  // Where "Find Agents in This Area" goes
+  agentsHref?: string
 }
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY
@@ -21,6 +23,7 @@ export default function MapPlaceholder({
   properties,
   center,
   radiusMeters = C.DEFAULT_RADIUS_METERS,
+  agentsHref = D.LIST_ROUTE,
 }: mapPlaceholderProps) {
   const safeProperties = Array.isArray(properties) ? properties : []
   const withOpenHouse = safeProperties.filter((p) => p.openHouses.length > 0).length
@@ -61,10 +64,7 @@ export default function MapPlaceholder({
         </div>
       </div>
 
-      <button className="absolute bottom-8 right-4 flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-medium text-white shadow hover:bg-blue-700">
-        <Users className="h-3.5 w-3.5" />
-        {C.FIND_AGENTS_BUTTON}
-      </button>
+      <FindAgentsLink href={agentsHref} />
     </div>
   )
 }

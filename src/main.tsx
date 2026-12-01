@@ -11,6 +11,7 @@ import ContactUs from './pages/ContactUs.tsx'
 import LoginPage from './pages/loginPage.tsx'
 import RegisterPage from './pages/registerPage.tsx'
 import FindAgents from './pages/FindAgents.tsx'
+import AgentDetail from './pages/AgentDetail.tsx'
 import MyOpenHouses from './pages/MyOpenHouses.tsx'
 import SavedProperties from './pages/SavedProperties.tsx'
 import Notifications from './pages/Notifications.tsx'
@@ -19,6 +20,7 @@ import AgentAnalytics from './pages/AgentAnalytics.tsx'
 import ProtectedRoute from './components/ProtectedRoute.tsx'
 import {
   agentAnalyticsConstants as AN,
+  agentDirectoryConstants as AD,
   agentPropertiesConstants as A,
   notificationsConstants as N,
   propertyDetailsConstants as D,
@@ -51,6 +53,14 @@ createRoot(document.getElementById('root')!).render(
               element={
                 <ProtectedRoute>
                   <FindAgents />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={AD.DETAIL_ROUTE_PATTERN}
+              element={
+                <ProtectedRoute>
+                  <AgentDetail />
                 </ProtectedRoute>
               }
             />

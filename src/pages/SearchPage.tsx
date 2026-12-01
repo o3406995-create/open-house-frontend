@@ -6,6 +6,7 @@ import MapPlaceholder from "@/components/search/mapPlaceholder"
 import { useSearchPropertiesMutation } from "@/store/propertiesApi"
 import { geocodeFreeTextAddress } from "@/services/addressService"
 import { isValidAddress } from "@/utils/addressValidation"
+import { agentsLinkFor } from "@/utils/agentDirectory"
 import heroImage from "@/assets/hero.jpg"
 import { searchPageConstants as C } from "@/common/constants"
 
@@ -134,6 +135,7 @@ export default function SearchPage() {
             properties={properties}
             center={mapCenter ?? undefined}
             radiusMeters={mapRadiusMeters}
+            agentsHref={agentsLinkFor(lastSearch?.address ?? "", properties)}
           />
         </div>
       </div>

@@ -1,6 +1,11 @@
 import { describe, it, expect } from "@jest/globals"
 import { navItemsFor } from "@/utils/navItems"
-import { agentProfileEditConstants as P, agentPropertiesConstants as A, navbarConstants as C } from "@/common/constants"
+import {
+  adminConstants as ADMIN,
+  agentProfileEditConstants as P,
+  agentPropertiesConstants as A,
+  navbarConstants as C,
+} from "@/common/constants"
 
 const labels = (role: string | null | undefined) => navItemsFor(role).map((item) => item.label)
 
@@ -11,8 +16,8 @@ describe("navItemsFor", () => {
     expect(labels("AGENT")).toEqual([C.NAV_SEARCH, C.NAV_FIND_AGENTS, A.NAV_LABEL, P.NAV_LABEL])
   })
 
-  it.each(["USER", "ADMIN"])("gives a %s account the links that there were", (role) => {
-    expect(labels(role)).toEqual(FOR_USERS)
+  it("gives a USER account the links that there were", () => {
+    expect(labels("USER")).toEqual(FOR_USERS)
   })
 
   it.each([undefined, null])("gives the same links when nobody is logged in (%s)", (role) => {
@@ -52,5 +57,31 @@ describe("navItemsFor", () => {
 
   it("makes only the link to the search match exactly", () => {
     expect(navItemsFor("USER").map((item) => item.end)).toEqual([true, false, false, false])
+  })
+})
+
+describe("navItemsFor: an administrator", () => {
+  it("gives the accounts first, then the search and the agents", () => {
+    expect(labels("ADMIN")).toEqual([ADMIN.NAV_LABEL, C.NAV_SEARCH, C.NAV_FIND_AGENTS])
+  })
+
+  it("sends the link of the accounts to the page of the administrator", () => {
+    expect(navItemsFor("ADMIN")[0]).toEqual({ to: ADMIN.ROUTE, label: ADMIN.NAV_LABEL, end: false })
+  })
+
+  it("does not give an administrator the pages that are for users or for agents", () => {
+    const paths = navItemsFor("ADMIN").map((item) => item.to)
+
+    for (const path of ["/my-open-houses", "/saved-properties", A.ROUTE, P.ROUTE]) {
+      expect(paths).not.toContain(path)
+    }
+  })
+
+  it.each(["USER", "AGENT", "admin", undefined, null])("does not give the link of the accounts to %s", (role) => {
+    expect(labels(role)).not.toContain(ADMIN.NAV_LABEL)
+  })
+
+  it("makes only the link to the search match exactly", () => {
+    expect(navItemsFor("ADMIN").map((item) => item.end)).toEqual([false, true, false])
   })
 })

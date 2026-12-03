@@ -136,7 +136,6 @@ export default function AccountRow({ account, onDone }: AccountRowProps) {
 
   const idOf = (field: string) => `account-${account.userId}-${field}`
 
-  // ---- part 1 ends here
   return (
     <li className="p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -215,8 +214,6 @@ export default function AccountRow({ account, onDone }: AccountRowProps) {
         )}
       </div>
 
-      {/* ---- part 2 ends here */}
-
       {(mode === "disable" || mode === "delete") && (
         <div className="mt-3 rounded-lg bg-slate-50 p-3">
           <p className="text-sm text-slate-700">
@@ -291,4 +288,3 @@ export default function AccountRow({ account, onDone }: AccountRowProps) {
     </li>
   )
 }
-// the end of the row

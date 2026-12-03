@@ -175,7 +175,6 @@ describe("AccountList: the pages", () => {
     expect(button(A.NEXT)).toBeDisabled()
   })
 })
-// ---- the test of the list, part 1 ends here
 
 describe("AccountList: after something was done to an account", () => {
   const removeFirst = async (name: string) => {
@@ -239,4 +238,3 @@ describe("AccountList: after something was done to an account", () => {
     expect(onPageChange).not.toHaveBeenCalled()
   })
 })
-// ---- the test of the list, the end

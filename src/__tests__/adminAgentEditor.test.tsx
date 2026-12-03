@@ -245,7 +245,6 @@ describe("AdminAgentEditor: what it sends", () => {
     expect(Object.keys(body ?? {})).not.toContain("agencyId")
   })
 })
-// ---- the test of the editor, part 1 ends here
 
 describe("AdminAgentEditor: after the save", () => {
   it("says that the agent was saved, and has nothing left to save", async () => {
@@ -377,4 +376,3 @@ describe("AdminAgentEditor: when the save fails", () => {
     expect(field(E.NAME_LABEL)).toHaveValue("Blair Agent")
   })
 })
-// ---- the test of the editor, the end

@@ -133,7 +133,6 @@ export default function AdminAgentEditor({ agent }: AdminAgentEditorProps) {
     }
   }
 
-  // ---- part 1 ends here
   return (
     <form onSubmit={handleSubmit} noValidate>
       <fieldset disabled={saving} className="min-w-0 space-y-6">
@@ -245,8 +244,6 @@ export default function AdminAgentEditor({ agent }: AdminAgentEditorProps) {
           </div>
         </section>
 
-        {/* ---- part 2 ends here */}
-
         <section aria-label={E.AREAS_TITLE} className={CARD}>
           <h2 className={HEADING}>{E.AREAS_TITLE}</h2>
           <p className="mb-3 mt-1 text-xs text-slate-500">{E.AREAS_HELP}</p>
@@ -291,4 +288,3 @@ export default function AdminAgentEditor({ agent }: AdminAgentEditorProps) {
     </form>
   )
 }
-// the end of the editor

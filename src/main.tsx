@@ -18,8 +18,12 @@ import SavedProperties from './pages/SavedProperties.tsx'
 import Notifications from './pages/Notifications.tsx'
 import MyProperties from './pages/MyProperties.tsx'
 import AgentAnalytics from './pages/AgentAnalytics.tsx'
+import AdminAccounts from './pages/AdminAccounts.tsx'
+import AdminAgent from './pages/AdminAgent.tsx'
 import ProtectedRoute from './components/ProtectedRoute.tsx'
+import AdminRoute from './components/AdminRoute.tsx'
 import {
+  adminConstants as ADM,
   agentAnalyticsConstants as AN,
   agentDirectoryConstants as AD,
   agentProfileEditConstants as PE,
@@ -111,6 +115,26 @@ createRoot(document.getElementById('root')!).render(
               element={
                 <ProtectedRoute>
                   <AgentAnalytics />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={ADM.ROUTE_PATTERN}
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <AdminAccounts />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={ADM.AGENT_ROUTE_PATTERN}
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <AdminAgent />
+                  </AdminRoute>
                 </ProtectedRoute>
               }
             />

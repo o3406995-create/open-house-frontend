@@ -251,7 +251,6 @@ describe("AccountRow: deleting", () => {
     expect(onDone).toHaveBeenCalledWith(A.ACCOUNT_GONE, "gone")
   })
 })
-// ---- the test of the row, part 1 ends here
 
 describe("AccountRow: editing", () => {
   const open = async () => userEvent.click(button(A.EDIT_LABEL("Alex User")))
@@ -398,4 +397,3 @@ describe("AccountRow: editing", () => {
     expect(screen.getByRole("button", { name: A.SAVING })).toBeDisabled()
   })
 })
-// ---- the test of the row, the end

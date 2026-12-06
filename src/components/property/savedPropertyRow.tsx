@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { Bath, BedDouble, CalendarDays, Car, ImageOff, Trash2 } from "lucide-react"
+import { Bath, BedDouble, CalendarDays, Car, Trash2 } from "lucide-react"
+import PropertyThumbnail from "@/components/property/propertyThumbnail"
 import { Button } from "@/components/ui/button"
 import type { SavedPropertyDTO } from "@/store/propertiesApi"
 import {
@@ -87,19 +88,7 @@ export default function SavedPropertyRow({
     <li className="p-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className={`flex min-w-0 flex-1 items-center gap-4 ${removed ? "opacity-60" : ""}`}>
-          {property.thumbnailUrl ? (
-            <img
-              src={property.thumbnailUrl}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="h-14 w-20 shrink-0 rounded-lg bg-slate-100 object-cover"
-            />
-          ) : (
-            <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-400">
-              <ImageOff className="h-5 w-5" aria-hidden="true" />
-            </div>
-          )}
+          <PropertyThumbnail src={property.thumbnailUrl} />
 
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold text-slate-900">{property.address}</p>

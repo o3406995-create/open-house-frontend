@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { Bath, BedDouble, CalendarDays, Car, Check, ImageOff, Trash2 } from "lucide-react"
+import { Bath, BedDouble, CalendarDays, Car, Check, Trash2 } from "lucide-react"
+import PropertyThumbnail from "@/components/property/propertyThumbnail"
 import { Button } from "@/components/ui/button"
 import type { MyOpenHouseGroup, MyOpenHouseItemDTO } from "@/store/propertiesApi"
 import { formatOpenHouseDate, formatOpenHouseTime } from "@/utils/formatOpenHouse"
@@ -55,19 +56,7 @@ export default function MyOpenHouseRow({
     <li className="p-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
         <div className="flex min-w-0 flex-1 items-center gap-4">
-          {property.thumbnailUrl ? (
-            <img
-              src={property.thumbnailUrl}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="h-14 w-20 shrink-0 rounded-lg bg-slate-100 object-cover"
-            />
-          ) : (
-            <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-400">
-              <ImageOff className="h-5 w-5" aria-hidden="true" />
-            </div>
-          )}
+          <PropertyThumbnail src={property.thumbnailUrl} />
 
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold text-slate-900">{property.address}</p>

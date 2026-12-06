@@ -134,7 +134,7 @@ export type MyOpenHouseGroup = "today" | "upcoming" | "attended" | "expired"
 export type MyOpenHouseCountsDTO = Record<MyOpenHouseGroup, number>
 
 // An entry as the list endpoint returns it. The property is the snapshot stored when the
-// open house was added, so it has no thumbnail and no open houses of its own.
+// open house was added, so its thumbnail is the one stored with it, if there was one, and it has no open houses of its own.
 export interface MyOpenHouseItemDTO {
   myOpenHouseId: number
   addedAt: string
@@ -196,7 +196,7 @@ export interface NotificationsParams {
 }
 
 // A property that an agent tracks, as the list endpoint returns it. The property is the snapshot that was
-// stored: it has no thumbnail and no car spaces, and its open houses are the ones still to come. The two
+// stored: its thumbnail is the one stored with it, if there was one, it has no car spaces, and its open houses are the ones still to come. The two
 // numbers are for all time: how many users saved the property, and how many different users added one of
 // its open houses to My Open Houses.
 export interface TrackedPropertyDTO {

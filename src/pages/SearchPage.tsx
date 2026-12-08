@@ -6,6 +6,7 @@ import MapPlaceholder from "@/components/search/mapPlaceholder"
 import { useSearchPropertiesMutation } from "@/store/propertiesApi"
 import { geocodeFreeTextAddress } from "@/services/addressService"
 import { isValidAddress } from "@/utils/addressValidation"
+import { dateRangeToWindow } from "@/utils/searchDateRange"
 import { agentsLinkFor } from "@/utils/agentDirectory"
 import heroImage from "@/assets/hero.jpg"
 import { searchPageConstants as C } from "@/common/constants"
@@ -47,6 +48,7 @@ export default function SearchPage() {
         latitude: barValues.latitude,
         longitude: barValues.longitude,
         radiusMeters: barValues.radiusMeters,
+        ...dateRangeToWindow(barValues.dateRange),
         ...appliedFilters,
       }).unwrap()
     } catch {

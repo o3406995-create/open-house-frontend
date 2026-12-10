@@ -1,4 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
@@ -510,5 +511,14 @@ describe("ProfileEditor: the photo preview", () => {
     await screen.findByRole("status")
 
     expect(photo()).toHaveAttribute("src", "https://example.com/c.jpg")
+  })
+})
+
+// An automated check of the form as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("ProfileEditor: accessibility", () => {
+  it("has no accessibility violations with a profile", async () => {
+    const { container } = show()
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

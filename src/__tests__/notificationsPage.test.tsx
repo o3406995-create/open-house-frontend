@@ -1,4 +1,5 @@
 import { describe, it, expect, jest } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
@@ -300,5 +301,20 @@ describe("Notifications page: refreshing and changing page", () => {
     expect(list).toHaveClass("opacity-60")
     expect(screen.getByRole("button", { name: "Next" })).toBeDisabled()
     expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled()
+  })
+})
+
+// An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("Notifications page: accessibility", () => {
+  it("has no accessibility violations with notifications, read and unread", async () => {
+    const { container } = show()
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations when there are none", async () => {
+    const { container } = show({ query: () => answer([]) })
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

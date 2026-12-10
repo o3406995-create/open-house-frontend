@@ -1,4 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter, Route, Routes } from "react-router-dom"
@@ -115,5 +116,14 @@ describe("AdminAgent: when the agent cannot be loaded", () => {
     await userEvent.click(screen.getByRole("button", { name: A.RETRY }))
 
     expect(mockRefetch).toHaveBeenCalledTimes(1)
+  })
+})
+
+// An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("AdminAgent page: accessibility", () => {
+  it("has no accessibility violations with an agent", async () => {
+    const { container } = showAt("/admin/agents/5")
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

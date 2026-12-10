@@ -1,4 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter, Route, Routes } from "react-router-dom"
@@ -366,5 +367,14 @@ describe("AgentDetail: the way back", () => {
     show()
 
     expect(back()).toHaveAttribute("href", "/agents")
+  })
+})
+
+// An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("AgentDetail page: accessibility", () => {
+  it("has no accessibility violations with a profile", async () => {
+    const { container } = show()
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

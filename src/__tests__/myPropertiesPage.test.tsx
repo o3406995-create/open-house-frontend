@@ -1,4 +1,5 @@
 import { describe, it, expect, jest } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
@@ -270,5 +271,20 @@ describe("MyProperties page: removing", () => {
     await userEvent.click(screen.getByRole("button", { name: A.REMOVE_LABEL("3 Example Street") }))
 
     await waitFor(() => expect(mockQuery).toHaveBeenLastCalledWith({ page: 1, pageSize: 10 }, expect.anything()))
+  })
+})
+
+// An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("MyProperties page: accessibility", () => {
+  it("has no accessibility violations with tracked properties", async () => {
+    const { container } = show()
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations when nothing is tracked yet", async () => {
+    const { container } = show({ query: () => answer([]) })
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

@@ -1,4 +1,5 @@
 import { describe, it, expect, jest } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
@@ -406,5 +407,22 @@ describe("MyOpenHouses page: several requests at once", () => {
 
     await waitFor(() => expect(removeButton(1)).toBeEnabled())
     expect(removeButton(2)).toBeDisabled()
+  })
+})
+
+// An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("MyOpenHouses page: accessibility", () => {
+  it("has no accessibility violations with a list", async () => {
+    givenList(listOf({ today: [entry(1, "today", 1)], upcoming: [entry(2, "upcoming", 30)], attended: [entry(3, "attended", -30)], expired: [entry(4, "expired", -50)] }))
+    const { container } = renderPage()
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations when it cannot be loaded", async () => {
+    givenError(500)
+    const { container } = renderPage()
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

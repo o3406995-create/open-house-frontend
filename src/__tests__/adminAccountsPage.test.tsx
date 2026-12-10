@@ -1,4 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom"
@@ -133,5 +134,14 @@ describe("AdminAccounts: what it writes to the address", () => {
     await userEvent.click(screen.getByRole("button", { name: A.SEARCH_CLEAR }))
 
     expect(where()).toBe("")
+  })
+})
+
+// An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("AdminAccounts page: accessibility", () => {
+  it("has no accessibility violations with a list of accounts", async () => {
+    const { container } = showAt("/admin")
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

@@ -16,6 +16,7 @@ import PaginationBar from "@/components/paginationBar"
 import authReducer, { setUser } from "@/store/authSlice"
 import { authApi } from "@/store/authApi"
 import { propertiesApi } from "@/store/propertiesApi"
+import type { User } from "@/api/types"
 import { navbarConstants as N } from "@/common/constants"
 import { a11yViolations } from "@/test/a11y"
 
@@ -28,21 +29,21 @@ jest.mock("@/store/authApi", () => ({
   useGetCurrentUserQuery: () => ({}),
 }))
 
-// These two make requests of their own and are not part of the bar's layout
+// These two make requests of their own and are not part of the bar's layout (the bell is read in its own test file)
 jest.mock("@/components/notifications/notificationBell", () => ({
   __esModule: true,
   default: () => <a href="/notifications">Notifications</a>,
 }))
 jest.mock("@/components/timeZoneReporter", () => ({ __esModule: true, default: () => null }))
 
-const USER = { user_id: 1, name: "Sam", email: "sam@example.com", role: "USER" }
+const USER: User = { user_id: 1, name: "Sam", email: "sam@example.com", role: "USER", status: "ACTIVE" }
 
-function show(ui: React.ReactElement, user?: typeof USER) {
+function show(ui: React.ReactElement, user?: User) {
   const store = configureStore({
     reducer: { auth: authReducer, [authApi.reducerPath]: authApi.reducer, [propertiesApi.reducerPath]: propertiesApi.reducer },
     middleware: (getDefault) => getDefault().concat(authApi.middleware, propertiesApi.middleware),
   })
-  if (user) store.dispatch(setUser(user as never))
+  if (user) store.dispatch(setUser(user))
 
   return render(
     <Provider store={store}>

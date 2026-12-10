@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
 import NotificationBell from "@/components/notifications/notificationBell"
 import { notificationsParams } from "@/utils/notifications"
+import { a11yViolations } from "@/test/a11y"
 
 // The query and the logged-in user are replaced with fakes: what is checked is what the bell shows
 // and whether it asks at all.
@@ -98,5 +99,19 @@ describe("NotificationBell", () => {
     await userEvent.click(screen.getByRole("link", { name: "Notifications, 1 unread" }))
 
     expect(onNavigate).toHaveBeenCalledTimes(1)
+  })
+})
+
+// An automated check of the bell as it is read by a screen reader (axe-core). The shell checks in
+// accessibility.test.tsx use a stand-in for it, so its own markup is read here.
+describe("NotificationBell: accessibility", () => {
+  it.each([
+    ["nothing is unread", 0],
+    ["some are unread", 3],
+    ["a lot are unread", 150],
+  ])("has no accessibility violations when %s", async (_name, unread) => {
+    const { container } = show({ unread })
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

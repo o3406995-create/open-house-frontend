@@ -1,4 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
@@ -452,5 +453,20 @@ describe("FindAgents: more checks of the lists", () => {
     await userEvent.click(searchButton())
 
     expect(mockAgencies).toHaveBeenLastCalledWith({ area: "4101", page: 1, pageSize: C.PAGE_SIZE })
+  })
+})
+
+// An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("FindAgents page: accessibility", () => {
+  it("has no accessibility violations before an area is chosen", async () => {
+    const { container } = show("/agents")
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations with the agencies of an area", async () => {
+    const { container } = show("/agents?area=4000")
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

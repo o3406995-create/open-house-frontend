@@ -1,4 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
@@ -374,5 +375,14 @@ describe("AdminAgentEditor: when the save fails", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent(A.AGENT_SAVE_ERROR)
     expect(field(E.NAME_LABEL)).toHaveValue("Blair Agent")
+  })
+})
+
+// An automated check of the form as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("AdminAgentEditor: accessibility", () => {
+  it("has no accessibility violations with an agent", async () => {
+    const { container } = show()
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

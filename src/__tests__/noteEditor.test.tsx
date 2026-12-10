@@ -1,4 +1,5 @@
 import { describe, it, expect, jest } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import NoteEditor from "@/components/notes/noteEditor"
@@ -198,5 +199,40 @@ describe("NoteEditor: focus", () => {
     await user.click(addButton())
 
     expect(textBox()).toHaveFocus()
+  })
+})
+
+// An automated check of the form as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("NoteEditor: accessibility", () => {
+  it("has no accessibility violations without a note", async () => {
+    const { container } = render(editor(null))
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations with a note", async () => {
+    const { container } = render(editor(NOTE))
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations while a note is written", async () => {
+    const { container } = render(editor(null))
+
+    await userEvent.click(addButton())
+
+    expect(textBox()).toBeInTheDocument()
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations while a note is edited", async () => {
+    const { container } = render(editor(NOTE))
+
+    await userEvent.click(editButton())
+
+    expect(textBox()).toBeInTheDocument()
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

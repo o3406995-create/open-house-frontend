@@ -1,4 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
@@ -244,5 +245,38 @@ describe("SavedProperties page: removing", () => {
     await userEvent.click(removeButton("3 Example Street"))
 
     await waitFor(() => expect(mockQuery).toHaveBeenLastCalledWith({ page: 1, pageSize: 10 }))
+  })
+})
+
+// An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("SavedProperties page: accessibility", () => {
+  it("has no accessibility violations with a list of properties", async () => {
+    const { container } = show()
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations when nothing is saved yet", async () => {
+    const { container } = show({ query: () => answer([]) })
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations with a next page", async () => {
+    const { container } = show({ query: pageOne })
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations while loading", async () => {
+    const { container } = show({ query: loading })
+
+    expect(await a11yViolations(container)).toEqual([])
+  })
+
+  it("has no accessibility violations when the list cannot be loaded", async () => {
+    const { container } = show({ query: () => failed({ status: 500 }) })
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

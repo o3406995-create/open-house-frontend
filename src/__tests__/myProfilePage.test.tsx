@@ -1,4 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals"
+import { a11yViolations } from "@/test/a11y"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import MyProfile from "@/pages/MyProfile"
@@ -143,5 +144,14 @@ describe("MyProfile: an account that is not an agent", () => {
 
     expect(skipped()).toBe(true)
     expect(screen.getByText(E.NOT_AGENT_TITLE)).toBeInTheDocument()
+  })
+})
+
+// An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
+describe("MyProfile page: accessibility", () => {
+  it("has no accessibility violations for an agent", async () => {
+    const { container } = render(<MyProfile />)
+
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

@@ -169,4 +169,28 @@ describe("SavedPropertyRow", () => {
 
     expect(container.querySelector("img")).toBeNull()
   })
+
+  // jsdom has no layout, so the widths cannot be measured here: these check the classes that decide where the row goes into one line.
+  // The theme's sm breakpoint is 768px and the middle block is 288px wide, so a row in one line from sm left the address
+  // no room at tablet widths (it was cut to nothing between 768px and about 1200px). My Open Houses and the tracked
+  // properties of an agent switch at lg for the same reason.
+  describe("layout", () => {
+    it("is one column until the lg breakpoint and one line from it", () => {
+      const { container } = renderRow()
+
+      const layout = container.querySelector("li > div")
+      expect(layout).toHaveClass("flex-col", "lg:flex-row", "lg:items-center")
+      expect(layout).not.toHaveClass("sm:flex-row")
+    })
+
+    it("keeps the open house block and the buttons their width in one line, and lets the buttons wrap in one column", () => {
+      const { container } = renderRow()
+
+      const openHouse = screen.getByText(/10:00/).closest("div.lg\\:w-48")
+      expect(openHouse).toHaveClass("lg:shrink-0")
+      const actions = screen.getByRole("button", { name: C.REMOVE_LABEL(ADDRESS) }).parentElement
+      expect(actions).toHaveClass("flex-wrap", "lg:shrink-0", "lg:justify-end")
+      expect(container.innerHTML).not.toMatch(/\bsm:(flex-row|w-\d+|justify-end)\b/)
+    })
+  })
 })

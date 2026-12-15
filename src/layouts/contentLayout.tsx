@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { cn } from "@/lib/utils"
 import { DEFAULT_PAGE_WIDTH, type PageWidth } from "./pageWidth"
 
 interface ContentLayoutProps {
@@ -35,7 +36,7 @@ export default function ContentLayout({ children, fullBleed = false, width = DEF
   return (
     <div className={GRID_CLASS}>
       <div className={CONTENT_CLASS}>
-        {width === "plain" ? children : <div className={`${STRIP_CLASS} ${STRIP_WIDTH_CLASS[width]}`}>{children}</div>}
+        {width === "plain" ? children : <div className={cn(STRIP_CLASS, STRIP_WIDTH_CLASS[width])}>{children}</div>}
       </div>
     </div>
   )

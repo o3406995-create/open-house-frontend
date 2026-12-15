@@ -18,12 +18,14 @@ export type PageWidth = "narrow" | "medium" | "wide" | "plain"
 
 export const DEFAULT_PAGE_WIDTH: PageWidth = "wide"
 
+// These two routes have no constant yet; they are written the same way in src/main.tsx and have to match it
 const REGISTER_ROUTE = "/register"
 const CONTACT_ROUTE = "/contact-us"
 
 // A route is written with or without the first slash in the constants; matchPath needs it
 const absolute = (route: string) => (route.startsWith("/") ? route : `/${route}`)
 
+// A new page that is not wide has to be added here. A page that is not listed gets "wide".
 const PAGE_WIDTHS: ReadonlyArray<{ route: string; width: PageWidth }> = [
   { route: AD.DETAIL_ROUTE_PATTERN, width: "narrow" },
   { route: PE.ROUTE_PATTERN, width: "narrow" },

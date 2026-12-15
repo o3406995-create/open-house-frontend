@@ -1,8 +1,9 @@
 import { useState } from "react"
+import { Link } from "react-router-dom"
 import { Mail, Phone } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import type { AgentDTO } from "@/store/propertiesApi"
 import { toMailtoHref, toTelHref } from "@/utils/contactLinks"
-import { Link } from "react-router-dom"
 import { directoryHref } from "@/utils/agentDirectory"
 import { agentDirectoryConstants as AD, propertyDetailsConstants as D } from "@/common/constants"
 
@@ -13,8 +14,7 @@ interface ListingAgentCardProps {
   postcode: string
 }
 
-const LINK_CLASS =
-  "flex min-h-9 w-full items-center justify-center rounded-md border border-blue-200 px-3 py-2 text-center text-sm font-medium text-blue-600 hover:bg-blue-50"
+const LINK_CLASS = "h-auto min-h-9 w-full whitespace-normal border-blue-200 px-3 py-2 text-center text-blue-600 hover:bg-blue-50"
 
 // The profile of the listing agent when the agent is on this platform; otherwise the agents of the area of the property
 function agentsLink(agent: AgentDTO, suburb: string, postcode: string): { to: string; label: string } {
@@ -23,7 +23,8 @@ function agentsLink(agent: AgentDTO, suburb: string, postcode: string): { to: st
   const code = postcode.trim()
   const area = AD.POSTCODE_PATTERN.test(code) ? code : suburb.trim()
 
-  return { to: directoryHref(area), label: D.FIND_AGENTS_IN(suburb.trim() || code) }
+  // The label names what is searched: the postcode, with the suburb when there is one
+  return { to: directoryHref(area), label: D.FIND_AGENTS_IN([suburb.trim(), code].filter(Boolean).join(" ")) }
 }
 
 function getInitials(name: string): string {
@@ -93,9 +94,9 @@ export default function ListingAgentCard({ agent, suburb, postcode }: ListingAge
       </div>
 
       <div className="mt-4">
-        <Link to={link.to} className={LINK_CLASS}>
-          {link.label}
-        </Link>
+        <Button asChild variant="outline" className={LINK_CLASS}>
+          <Link to={link.to}>{link.label}</Link>
+        </Button>
       </div>
     </section>
   )

@@ -32,7 +32,7 @@ describe("ListingAgentCard: the way to more about the agent", () => {
   it.each([undefined, null])("links to the agents of the postcode of the property when agentId is %s", (agentId) => {
     show({ agentId })
 
-    expect(screen.getByRole("link", { name: D.FIND_AGENTS_IN("Brisbane") })).toHaveAttribute("href", "/agents?area=4000")
+    expect(screen.getByRole("link", { name: D.FIND_AGENTS_IN("Brisbane 4000") })).toHaveAttribute("href", "/agents?area=4000")
     expect(screen.queryByRole("link", { name: D.VIEW_AGENT_PROFILE })).not.toBeInTheDocument()
   })
 
@@ -45,7 +45,7 @@ describe("ListingAgentCard: the way to more about the agent", () => {
   it("no longer shows a button that says coming soon", () => {
     show({ agentId: 12 })
 
-    expect(screen.queryByText(D.COMING_SOON)).not.toBeInTheDocument()
+    expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument()
   })
 
   it("keeps the contact details of the listing agent", () => {

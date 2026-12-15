@@ -47,7 +47,6 @@ export const PROPERTYDETAILS_CONSTANTS = {
   ADD_OPEN_HOUSE: "Add this Open House",
   SAVE_PROPERTY: "Save Property",
   OPEN_EXTERNAL: "Open External Listing",
-  COMING_SOON: "Coming soon",
   ROLE_USER: "USER",
 
   // Description

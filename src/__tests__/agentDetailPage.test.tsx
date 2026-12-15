@@ -370,6 +370,38 @@ describe("AgentDetail: the way back", () => {
   })
 })
 
+// jsdom has no layout, so these check the classes that keep a long word inside its card on a phone (found in a real browser:
+// a name or an agency name with no space in it stretched the whole page, and the label column of the contact details, 192px in
+// this theme, left the value almost no room).
+describe("AgentDetail: a phone", () => {
+  it("lets the name, the agency, the bio and the areas break inside the card", () => {
+    const { container } = show()
+
+    expect(screen.getByRole("heading", { level: 1 })).toHaveClass("break-words")
+    expect(container.querySelector("h1 + p")).toHaveClass("break-words")
+    expect(screen.getByText("Twenty years in West End.")).toHaveClass("break-words")
+    expect(screen.getByText("Toowong")).toHaveClass("break-words", "max-w-full")
+    expect(screen.getAllByText("Riverside Realty")[1]).toHaveClass("break-words")
+  })
+
+  it("puts the photo above the name on a phone and beside it from sm", () => {
+    const { container } = show()
+
+    const header = container.querySelector("h1")?.parentElement?.parentElement
+    expect(header).toHaveClass("flex-col", "sm:flex-row")
+    expect(container.querySelector("h1")?.parentElement).toHaveClass("min-w-0", "max-w-full")
+  })
+
+  it("puts the label of a contact detail above its value on a phone and beside it from sm", () => {
+    show()
+
+    const row = screen.getByText(C.LICENSE_LABEL).parentElement
+    expect(row).toHaveClass("flex-col", "sm:flex-row")
+    expect(screen.getByText(C.LICENSE_LABEL)).toHaveClass("sm:w-32", "sm:shrink-0")
+    expect(screen.getByText(C.LICENSE_LABEL)).not.toHaveClass("w-32")
+  })
+})
+
 // An automated check of the page as it is read by a screen reader (axe-core). Layout and colour need a real browser: see the manual checklist.
 describe("AgentDetail page: accessibility", () => {
   it("has no accessibility violations with a profile", async () => {

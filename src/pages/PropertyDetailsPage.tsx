@@ -92,7 +92,7 @@ function PropertyDetailsContent({ property }: { property: PropertyDetailDTO }) {
         </div>
 
         <div className="min-w-0 space-y-4">
-          {property.agent && <ListingAgentCard agent={property.agent} />}
+          {property.agent && <ListingAgentCard agent={property.agent} suburb={property.suburb} postcode={property.postcode} />}
           <PropertyActions
             externalId={property.externalId}
             listingUrl={property.listingUrl}

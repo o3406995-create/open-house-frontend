@@ -39,6 +39,7 @@ export const PROPERTYDETAILS_CONSTANTS = {
   // Agent
   LISTING_AGENT: "Listing Agent",
   VIEW_AGENT_PROFILE: "View Agent Profile",
+  FIND_AGENTS_IN: (place: string) => `Find agents in ${place}`,
   AGENT_PHOTO_ALT: (name: string) => `Photo of ${name}`,
   INITIALS_MAX: 2,
 
@@ -46,7 +47,6 @@ export const PROPERTYDETAILS_CONSTANTS = {
   ADD_OPEN_HOUSE: "Add this Open House",
   SAVE_PROPERTY: "Save Property",
   OPEN_EXTERNAL: "Open External Listing",
-  COMING_SOON: "Coming soon",
   ROLE_USER: "USER",
 
   // Description

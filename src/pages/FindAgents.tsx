@@ -26,7 +26,7 @@ export default function FindAgents() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
+    <div>
       <h1 className="text-xl font-semibold text-slate-900">{C.PAGE_TITLE}</h1>
       <p className="mt-2 text-sm text-slate-500">{C.PAGE_SUBTITLE}</p>
 

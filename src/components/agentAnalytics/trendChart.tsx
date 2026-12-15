@@ -135,25 +135,28 @@ export default function TrendChart({ trend }: TrendChartProps) {
 
       {hasPartial && <p className="mt-2 text-xs text-slate-500">{AN.PARTIAL_NOTE}</p>}
 
-      <table className="sr-only">
-        <caption>{AN.CHART_LABEL}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{AN.TABLE_PERIOD}</th>
-            <th scope="col">{AN.SERIES_SAVES}</th>
-            <th scope="col">{AN.SERIES_INTEREST}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {points.map((point) => (
-            <tr key={point.start}>
-              <th scope="row">{bucketTitle(point, granularity)}</th>
-              <td>{point.saves}</td>
-              <td>{point.interest}</td>
+      {/* The table is for screen readers. Its box is cut off here so it cannot widen the page */}
+      <div className="relative h-px overflow-hidden">
+        <table className="sr-only">
+          <caption>{AN.CHART_LABEL}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{AN.TABLE_PERIOD}</th>
+              <th scope="col">{AN.SERIES_SAVES}</th>
+              <th scope="col">{AN.SERIES_INTEREST}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {points.map((point) => (
+              <tr key={point.start}>
+                <th scope="row">{bucketTitle(point, granularity)}</th>
+                <td>{point.saves}</td>
+                <td>{point.interest}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

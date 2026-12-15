@@ -41,7 +41,7 @@ export default function AdminAgent() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-10">
+    <div>
       <Link to={A.ROUTE} className="text-sm font-medium text-blue-600 hover:underline">
         {A.BACK}
       </Link>

@@ -115,6 +115,19 @@ describe("AddressAutocomplete: the list of suggestions", () => {
     expect(choices()).toHaveLength(1)
   })
 
+  it("asks again when the text is typed back to the address that was chosen", async () => {
+    render(<Box />)
+    await type("Brisbane")
+    fireEvent.click(screen.getByRole("button", { name: BRISBANE.description }))
+    await type("Brisbane QLD")
+    mockFetch.mockClear()
+
+    await type(BRISBANE.description)
+
+    expect(mockFetch).toHaveBeenCalledWith(BRISBANE.description)
+    expect(choices().length).toBeGreaterThan(0)
+  })
+
   it("drops an answer for a text that is no longer in the box", async () => {
     let answer: (list: AddressSuggestion[]) => void = () => undefined
     mockFetch.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)))

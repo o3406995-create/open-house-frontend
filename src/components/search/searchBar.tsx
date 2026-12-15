@@ -41,7 +41,9 @@ export default function SearchBar({ onSearch, isLoading }: SearchBarProps) {
   const search = async (text: string, placeId: string | null) => {
     const trimmed = text.trim()
 
-    if (!isValidAddress(trimmed)) {
+    // Only typed text is checked. A place that was chosen from the suggestions is a place that Google knows, whatever characters
+    // its name has (an en dash in 5–7, an accent), and the box was filled by the choice: the user could not correct it.
+    if (placeId === null && !isValidAddress(trimmed)) {
       setValidationError(C.SEARCH_ERROR_INVALID)
       return
     }

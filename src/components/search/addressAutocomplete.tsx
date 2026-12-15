@@ -69,7 +69,11 @@ export default function AddressAutocomplete({
         placeholder={C.ADDRESS_PLACEHOLDER}
         className="border-0 pl-9 shadow-none focus-visible:ring-0"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => {
+          // Typing starts over: the text typed from now on is asked for, even when it comes back to the chosen address
+          chosenRef.current = null
+          onChange(e.target.value)
+        }}
         onFocus={() => suggestions.length > 0 && setIsOpen(true)}
       />
 

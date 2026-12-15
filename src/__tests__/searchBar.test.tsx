@@ -97,12 +97,25 @@ describe("SearchBar: choosing a suggestion", () => {
     expect(onSearch).not.toHaveBeenCalled()
   })
 
-  it("shows the message and does not search when the chosen address is not a valid one", async () => {
-    mockSuggest.mockResolvedValue([{ placeId: "id-bad", description: "Café Street 日本" }])
+  it("searches a chosen address whatever characters its name has: it is a place that Google knows", async () => {
+    const UNIT: AddressSuggestion = { placeId: "id-unit", description: "Unit 5–7, Café Street, Brisbane QLD, Australia" }
+    mockSuggest.mockResolvedValue([UNIT])
     show()
-    await type("Caf")
+    await type("Unit")
 
-    fireEvent.click(screen.getByRole("button", { name: "Café Street 日本" }))
+    fireEvent.click(screen.getByRole("button", { name: UNIT.description }))
+    await settle()
+
+    expect(screen.queryByText(C.SEARCH_ERROR_INVALID)).not.toBeInTheDocument()
+    expect(mockPlace).toHaveBeenCalledWith(UNIT.placeId, UNIT.description)
+    expect(onSearch).toHaveBeenCalledWith(expect.objectContaining({ address: UNIT.description, ...PLACE }))
+  })
+
+  it("still checks what was typed: text with other characters shows the message and does not search", async () => {
+    show()
+    fireEvent.change(box(), { target: { value: "Café Street 日本" } })
+
+    fireEvent.click(screen.getByRole("button", { name: C.SEARCH_BUTTON }))
     await settle()
 
     expect(screen.getByText(C.SEARCH_ERROR_INVALID)).toBeInTheDocument()

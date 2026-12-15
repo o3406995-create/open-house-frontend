@@ -18,19 +18,28 @@ export default function AddressAutocomplete({
   const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([])
   const [isOpen, setIsOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  // The text that a chosen suggestion put in the box. Choosing changes the text, which would ask for suggestions again
+  // (for the text that was just chosen) and open the list a second time; while the text is still this one, nothing is asked.
+  const chosenRef = useRef<string | null>(null)
 
   const isLongEnough = value.trim().length >= C.MIN_ADDRESS_LENGTH
 
   useEffect(() => {
-    if (!isLongEnough) return
+    if (!isLongEnough || value === chosenRef.current) return
 
+    // An answer that comes after the text changed (or after a suggestion was chosen) is for text that is no longer there
+    let outdated = false
     const timer = setTimeout(async () => {
       const results = await fetchAddressSuggestions(value)
+      if (outdated) return
       setSuggestions(results)
       setIsOpen(results.length > 0)
     }, C.SEARCH_DEBOUNCE_MS)
 
-    return () => clearTimeout(timer)
+    return () => {
+      outdated = true
+      clearTimeout(timer)
+    }
   }, [value, isLongEnough])
 
   useEffect(() => {
@@ -44,7 +53,9 @@ export default function AddressAutocomplete({
   }, [])
 
   const handleSelect = (suggestion: AddressSuggestion) => {
+    chosenRef.current = suggestion.description
     onChange(suggestion.description)
+    setSuggestions([])
     setIsOpen(false)
     onSelectSuggestion(suggestion)
   }
@@ -58,7 +69,11 @@ export default function AddressAutocomplete({
         placeholder={C.ADDRESS_PLACEHOLDER}
         className="border-0 pl-9 shadow-none focus-visible:ring-0"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => {
+          // Typing starts over: the text typed from now on is asked for, even when it comes back to the chosen address
+          chosenRef.current = null
+          onChange(e.target.value)
+        }}
         onFocus={() => suggestions.length > 0 && setIsOpen(true)}
       />
 

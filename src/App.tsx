@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import NavbarSearch from '@/components/navbarSearch'
 import NotificationBell from '@/components/notifications/notificationBell'
 import ContentLayout from '@/layouts/contentLayout'
+import { pageWidthFor } from '@/layouts/pageWidth'
 import { authApi } from '@/api/auth'
 import TimeZoneReporter from '@/components/timeZoneReporter'
 import { navItemsFor } from '@/utils/navItems'
@@ -202,7 +203,7 @@ function App() {
       </header>
 
       <main className="flex flex-1 flex-col">
-        <ContentLayout fullBleed={isSearchPage}>
+        <ContentLayout fullBleed={isSearchPage} width={pageWidthFor(location.pathname)}>
           <Outlet />
         </ContentLayout>
       </main>

@@ -126,7 +126,7 @@ export default function MyProperties() {
   }
 
   return (
-    <section className="mx-auto w-full max-w-7xl py-4">
+    <section>
       <h1 className="text-3xl font-semibold text-slate-900">{A.PAGE_TITLE}</h1>
       <p className="mt-1 text-sm text-slate-500">{A.PAGE_SUBTITLE}</p>
       {allowed && <p className="mt-1 text-xs text-slate-400">{A.FIGURES_NOTE}</p>}

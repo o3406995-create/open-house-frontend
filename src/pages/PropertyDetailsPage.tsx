@@ -150,7 +150,7 @@ export default function PropertyDetailsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl py-4">
+    <div>
       <button
         type="button"
         onClick={goBack}

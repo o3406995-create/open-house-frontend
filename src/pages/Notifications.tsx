@@ -114,7 +114,7 @@ export default function Notifications() {
   }
 
   return (
-    <section className="mx-auto w-full max-w-3xl py-6">
+    <section>
       <h1 className="text-2xl font-semibold text-slate-900">{N.PAGE_TITLE}</h1>
       <p className="mt-1 text-sm text-slate-500">{N.PAGE_SUBTITLE}</p>
       <div className="mt-6">{body}</div>

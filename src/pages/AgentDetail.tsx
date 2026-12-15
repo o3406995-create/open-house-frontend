@@ -39,5 +39,5 @@ export default function AgentDetail() {
     body = <AgentProfileView agent={data} />
   }
 
-  return <div className="mx-auto max-w-3xl px-6 py-10">{body}</div>
+  return <div>{body}</div>
 }

@@ -37,14 +37,9 @@ export default function SearchBar({ onSearch, isLoading }: SearchBarProps) {
     setSelectedPlaceId(null)
   }
 
-  const handleSelectSuggestion = (suggestion: AddressSuggestion) => {
-    setSelectedPlaceId(suggestion.placeId)
-  }
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-
-    const trimmed = address.trim()
+  // The search itself, for the text of the box and the place that was chosen from the suggestions (null when it was typed)
+  const search = async (text: string, placeId: string | null) => {
+    const trimmed = text.trim()
 
     if (!isValidAddress(trimmed)) {
       setValidationError(C.SEARCH_ERROR_INVALID)
@@ -53,11 +48,25 @@ export default function SearchBar({ onSearch, isLoading }: SearchBarProps) {
 
     setValidationError("")
 
-    const { latitude, longitude } = selectedPlaceId
-      ? await geocodeSelectedPlace(selectedPlaceId, trimmed)
+    const { latitude, longitude } = placeId
+      ? await geocodeSelectedPlace(placeId, trimmed)
       : await geocodeFreeTextAddress(trimmed)
 
     onSearch({ address: trimmed, latitude, longitude, radiusMeters, dateRange })
+  }
+
+  // Choosing a suggestion is the answer to "which place": the search starts at once, with the radius and the dates that are set.
+  // The box does not hold the chosen text yet when this runs, so the text comes from the suggestion. While a search is running
+  // the choice only fills the box, like the Search button that is disabled then.
+  const handleSelectSuggestion = (suggestion: AddressSuggestion) => {
+    setSelectedPlaceId(suggestion.placeId)
+    if (!isLoading) void search(suggestion.description, suggestion.placeId)
+  }
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+
+    await search(address, selectedPlaceId)
   }
 
   return (

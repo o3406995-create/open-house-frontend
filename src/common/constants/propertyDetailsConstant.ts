@@ -39,6 +39,7 @@ export const PROPERTYDETAILS_CONSTANTS = {
   // Agent
   LISTING_AGENT: "Listing Agent",
   VIEW_AGENT_PROFILE: "View Agent Profile",
+  FIND_AGENTS_IN: (place: string) => `Find agents in ${place}`,
   AGENT_PHOTO_ALT: (name: string) => `Photo of ${name}`,
   INITIALS_MAX: 2,
 

@@ -24,6 +24,8 @@ export interface AgentDTO {
   phone: string | null
   email: string | null
   photoUrl: string | null
+  // The agent of this platform whose public contact e-mail is the same, when there is one: the way to the public profile
+  agentId?: number | null
 }
 
 // Returned by search

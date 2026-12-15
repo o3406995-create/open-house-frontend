@@ -40,15 +40,15 @@ export default function AgentProfileView({ agent }: AgentProfileViewProps) {
 
       <div className="space-y-6">
         <section className={CARD}>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
             <AgentAvatar name={agent.name} imageUrl={agent.profileImage} size="lg" />
-            <div className="min-w-0">
-              <h1 className="text-xl font-semibold text-slate-900">{agent.name}</h1>
-              <p className="text-sm text-slate-500">{agency.name}</p>
+            <div className="min-w-0 max-w-full">
+              <h1 className="break-words text-xl font-semibold text-slate-900">{agent.name}</h1>
+              <p className="break-words text-sm text-slate-500">{agency.name}</p>
             </div>
           </div>
           <h2 className={`mt-6 ${HEADING}`}>{C.BIO_TITLE}</h2>
-          <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{hasBio ? agent.bio : C.NO_BIO}</p>
+          <p className="mt-1 whitespace-pre-line break-words text-sm text-slate-700">{hasBio ? agent.bio : C.NO_BIO}</p>
         </section>
 
         <section aria-label={C.CONTACT_TITLE} className={CARD}>
@@ -68,7 +68,7 @@ export default function AgentProfileView({ agent }: AgentProfileViewProps) {
             <h2 className={HEADING}>{C.AREAS_TITLE}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {agent.serviceAreas.map((area) => (
-                <li key={area} className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700">
+                <li key={area} className="max-w-full break-words rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700">
                   {area}
                 </li>
               ))}
@@ -78,7 +78,7 @@ export default function AgentProfileView({ agent }: AgentProfileViewProps) {
 
         <section aria-label={C.AGENCY_TITLE} className={CARD}>
           <h2 className={HEADING}>{C.AGENCY_TITLE}</h2>
-          <p className="mt-2 font-semibold text-slate-900">{agency.name}</p>
+          <p className="mt-2 break-words font-semibold text-slate-900">{agency.name}</p>
           <dl className="mt-3 space-y-2">
             {where && <ContactItem label={C.ADDRESS_LABEL} value={where} />}
             {agency.phone && <ContactItem label={C.PHONE_LABEL} value={agency.phone} href={toTelHref(agency.phone)} />}

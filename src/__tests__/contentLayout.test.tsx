@@ -31,11 +31,14 @@ describe("ContentLayout: the strip", () => {
     expect(strip()).not.toHaveClass("px-4", "px-6")
   })
 
-  it("puts nothing around the content of a plain page: it is in the grid only", () => {
+  it("gives a plain page no strip, no grid and no padding: it lays itself out", () => {
     render(<ContentLayout width="plain">content</ContentLayout>)
 
-    expect(screen.getByText("content").className).toContain("col-span-4")
-    expect(screen.getByText("content").className).not.toContain("max-w-")
+    const page = screen.getByText("content")
+    expect(page.className).toContain("flex-1")
+    expect(page.className).not.toContain("max-w-")
+    expect(page.className).not.toContain("col-span-")
+    expect(page.className).not.toContain("px-4")
   })
 
   it("has no strip and no grid for an edge-to-edge page, whatever its width", () => {

@@ -50,7 +50,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50">
+    // flex-1 fills the screen because ContentLayout puts a "plain" page in a full-width flex column
+    <div className="flex flex-1 items-center justify-center bg-slate-50 px-4 py-6">
       <div className="w-full max-w-sm">
         {/* Logo + title */}
         <div className="mb-8 text-center">

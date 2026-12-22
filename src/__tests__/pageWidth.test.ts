@@ -42,8 +42,8 @@ describe("pageWidthFor", () => {
 })
 
 describe("hidesNavbar", () => {
-  it.each(["/login", "/register", "/login/", "/register?from=home"])("hides the bar on %s", (path) => {
-    expect(hidesNavbar(path.split("?")[0])).toBe(true)
+  it.each(["/login", "/register", "/login/", "/register/"])("hides the bar on %s", (path) => {
+    expect(hidesNavbar(path)).toBe(true)
   })
 
   it("hides it on these two pages only", () => {

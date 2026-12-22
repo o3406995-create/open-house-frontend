@@ -29,14 +29,16 @@ const STRIP_WIDTH_CLASS = {
 } as const
 
 export default function ContentLayout({ children, fullBleed = false, width = DEFAULT_PAGE_WIDTH }: ContentLayoutProps) {
-  if (fullBleed) {
+  // A page with no strip lays itself out, so it gets no grid and no padding either, like an edge-to-edge page: the
+  // sign in and register pages fill the screen and put one card in the middle of it
+  if (fullBleed || width === "plain") {
     return <div className={FULL_BLEED_CLASS}>{children}</div>
   }
 
   return (
     <div className={GRID_CLASS}>
       <div className={CONTENT_CLASS}>
-        {width === "plain" ? children : <div className={cn(STRIP_CLASS, STRIP_WIDTH_CLASS[width])}>{children}</div>}
+        <div className={cn(STRIP_CLASS, STRIP_WIDTH_CLASS[width])}>{children}</div>
       </div>
     </div>
   )

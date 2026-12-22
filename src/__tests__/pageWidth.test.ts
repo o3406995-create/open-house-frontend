@@ -1,5 +1,5 @@
 import { describe, it, expect } from "@jest/globals"
-import { DEFAULT_PAGE_WIDTH, pageWidthFor } from "@/layouts/pageWidth"
+import { DEFAULT_PAGE_WIDTH, hidesNavbar, pageWidthFor } from "@/layouts/pageWidth"
 
 describe("pageWidthFor", () => {
   it.each(["/agents/5", "/my-profile", "/notifications", "/admin/agents/3", "/contact-us"])(
@@ -38,5 +38,21 @@ describe("pageWidthFor", () => {
   it("ignores a closing slash and the query of the address", () => {
     expect(pageWidthFor("/agents/")).toBe("medium")
     expect(pageWidthFor("/my-profile/")).toBe("narrow")
+  })
+})
+
+describe("hidesNavbar", () => {
+  it.each(["/login", "/register", "/login/", "/register?from=home"])("hides the bar on %s", (path) => {
+    expect(hidesNavbar(path.split("?")[0])).toBe(true)
+  })
+
+  it("hides it on these two pages only", () => {
+    const paths = [
+      "/", "/login", "/register", "/properties/mock-1", "/agents", "/agents/5", "/my-profile", "/notifications",
+      "/saved-properties", "/my-open-houses", "/my-properties", "/my-properties/7/analytics", "/admin", "/admin/agents/3",
+      "/contact-us", "/a-page-that-does-not-exist-yet", "/login/help",
+    ]
+
+    expect(paths.filter(hidesNavbar)).toEqual(["/login", "/register"])
   })
 })

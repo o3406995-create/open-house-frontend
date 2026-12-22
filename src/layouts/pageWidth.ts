@@ -26,6 +26,10 @@ const CONTACT_ROUTE = "/contact-us"
 const absolute = (route: string) => (route.startsWith("/") ? route : `/${route}`)
 
 // A new page that is not wide has to be added here. A page that is not listed gets "wide".
+// The pages that have no bar at the top of the screen: they are one card in the middle of the screen. This is not the
+// same as "plain": a page can have the strip and no bar, or the bar and no strip.
+const NO_NAVBAR_ROUTES = [L.LOGIN_ROUTE, REGISTER_ROUTE]
+
 const PAGE_WIDTHS: ReadonlyArray<{ route: string; width: PageWidth }> = [
   { route: AD.DETAIL_ROUTE_PATTERN, width: "narrow" },
   { route: PE.ROUTE_PATTERN, width: "narrow" },
@@ -46,4 +50,9 @@ export function pageWidthFor(pathname: string): PageWidth {
   const found = PAGE_WIDTHS.find(({ route }) => matchPath({ path: absolute(route), end: true }, pathname) !== null)
 
   return found ? found.width : DEFAULT_PAGE_WIDTH
+}
+
+// True for the pages that are shown without the bar at the top. Every other address has the bar, also one that is not named.
+export function hidesNavbar(pathname: string): boolean {
+  return NO_NAVBAR_ROUTES.some((route) => matchPath({ path: absolute(route), end: true }, pathname) !== null)
 }

@@ -105,7 +105,7 @@ Check each of these (the route, and who can see it):
 | `/my-profile` | agent | The profile form. |
 | `/admin` and `/admin/agents/:agentId` | admin | Accounts list, filters, agent editor. |
 | `/login`, `/register` | visitor | Forms. |
-| `/contact-us` | everyone | Placeholder. |
+| `/contact-us` | everyone | The form: three boxes, the count under the message, the thanks after a send, and the message when it was not sent. |
 
 ## Record of a pass
 

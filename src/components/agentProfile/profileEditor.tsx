@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import AgentAvatar from "@/components/agentDirectory/agentAvatar"
 import AgencyPicker from "./agencyPicker"
 import AreaEditor from "./areaEditor"
@@ -34,8 +35,6 @@ type Notice = { kind: "saved" } | { kind: "error"; text: string }
 
 const CARD = "rounded-xl border border-slate-200 bg-white p-6"
 const HEADING = "text-sm font-semibold text-slate-900"
-const TEXTAREA_CLASS =
-  "min-h-28 w-full rounded-lg border border-input bg-transparent px-2.5 py-1.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20"
 
 // The form of the profile of an agent. It holds what the server has (what the profile was when the page opened, and what
 // a save answered), and what the agent has typed. A save is checked here first, then sent whole, and what the server
@@ -179,12 +178,11 @@ export default function ProfileEditor({ profile }: ProfileEditorProps) {
               help={E.BIO_COUNT(form.bio.length, E.BIO_MAX_LENGTH)}
               error={errors.bio}
             >
-              <textarea
+              <Textarea
                 id="profile-bio"
                 value={form.bio}
                 onChange={(event) => setField("bio", event.target.value)}
                 aria-invalid={Boolean(errors.bio)}
-                className={TEXTAREA_CLASS}
               />
             </FieldRow>
             <FieldRow id="profile-image" label={E.IMAGE_LABEL} help={E.IMAGE_HELP} error={errors.profileImage}>

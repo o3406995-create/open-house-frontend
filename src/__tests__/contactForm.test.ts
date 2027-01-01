@@ -71,15 +71,15 @@ describe("serverContactErrors", () => {
 })
 
 describe("sendErrorMessage", () => {
-  it("says that there were too many messages for a 429", () => {
-    expect(sendErrorMessage(new ApiError(429, "x", null))).toBe(C.ERROR_TOO_MANY)
+  it.each([
+    [429, "Too many messages were sent. Try again later."],
+    [503, "Messages cannot be received right now."],
+    [502, "Your message could not be sent. Try again later."],
+  ])("says the words that the server sent for a %i", (status, text) => {
+    expect(sendErrorMessage(new ApiError(status, text, { message: text }))).toBe(text)
   })
 
-  it.each([502, 503, 504])("says that messages cannot be sent now for a %i", (status) => {
-    expect(sendErrorMessage(new ApiError(status, "x", null))).toBe(C.ERROR_UNAVAILABLE)
-  })
-
-  it.each([400, 404, 500])("gives the general message for a %i", (status) => {
+  it.each([400, 404, 500])("gives the general message for a %i that has no words of its own", (status) => {
     expect(sendErrorMessage(new ApiError(status, "x", null))).toBe(C.ERROR_GENERIC)
   })
 
@@ -87,7 +87,7 @@ describe("sendErrorMessage", () => {
     expect(sendErrorMessage(new TypeError("Failed to fetch"))).toBe(C.ERROR_NETWORK)
   })
 
-  it("never shows the text that the server sent", () => {
-    expect(sendErrorMessage(new ApiError(502, "secret detail", { message: "secret detail" }))).not.toContain("secret")
+  it("does not show the text of an error that did not come from the server", () => {
+    expect(sendErrorMessage(new Error("secret detail"))).toBe(C.ERROR_NETWORK)
   })
 })

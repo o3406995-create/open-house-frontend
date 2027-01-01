@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import AgentAvatar from "@/components/agentDirectory/agentAvatar"
 import AgencyPicker from "@/components/agentProfile/agencyPicker"
 import AreaEditor from "@/components/agentProfile/areaEditor"
@@ -33,8 +34,6 @@ type Notice = { kind: "saved" } | { kind: "error"; text: string }
 
 const CARD = "rounded-xl border border-slate-200 bg-white p-6"
 const HEADING = "text-sm font-semibold text-slate-900"
-const TEXTAREA_CLASS =
-  "min-h-28 w-full rounded-lg border border-input bg-transparent px-2.5 py-1.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20"
 
 // The form of the profile of an agent, for an administrator. It is the form that the agent has (the same rules, boxes, areas
 // and agency picker), with the license number that only an administrator can change, and without the login e-mail and the
@@ -204,12 +203,11 @@ export default function AdminAgentEditor({ agent }: AdminAgentEditorProps) {
               help={E.BIO_COUNT(form.bio.length, E.BIO_MAX_LENGTH)}
               error={errors.bio}
             >
-              <textarea
+              <Textarea
                 id="agent-bio"
                 value={form.bio}
                 onChange={(event) => setField("bio", event.target.value)}
                 aria-invalid={Boolean(errors.bio)}
-                className={TEXTAREA_CLASS}
               />
             </FieldRow>
             <FieldRow id="agent-image" label={E.IMAGE_LABEL} help={E.IMAGE_HELP} error={errors.profileImage}>

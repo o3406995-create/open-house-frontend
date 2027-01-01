@@ -31,9 +31,7 @@ export const CONTACT_US_CONSTANTS = {
   MESSAGE_REQUIRED: "Please write a message.",
   MESSAGE_TOO_LONG: "Your message must be at most 2000 characters.",
 
-  // What is said when the message could not be sent
-  ERROR_TOO_MANY: "Too many messages were sent lately. Please try again later.",
-  ERROR_UNAVAILABLE: "Messages cannot be sent right now. Please try again later.",
+  // What is said when the message could not be sent and the server gave no words of its own
   ERROR_NETWORK: "We could not reach the server. Check your connection and try again.",
   ERROR_GENERIC: "Your message could not be sent. Please try again.",
 

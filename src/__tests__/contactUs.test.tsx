@@ -151,6 +151,21 @@ describe("ContactUs: sending", () => {
     expect(screen.queryByLabelText(C.NAME_LABEL)).not.toBeInTheDocument()
   })
 
+  it("moves the focus to the thanks after a send, and to the first box when the form comes back", async () => {
+    const user = userEvent.setup()
+    render(<ContactUs />)
+
+    // The first visit does not take the focus
+    expect(nameBox()).not.toHaveFocus()
+
+    await fillIn(user)
+    await user.click(sendButton())
+    expect(await screen.findByRole("heading", { name: C.SUCCESS_TITLE })).toHaveFocus()
+
+    await user.click(screen.getByRole("button", { name: C.SEND_ANOTHER }))
+    expect(nameBox()).toHaveFocus()
+  })
+
   it("gives an empty form again when the visitor wants to send another message", async () => {
     const user = userEvent.setup()
     render(<ContactUs />)
@@ -168,24 +183,33 @@ describe("ContactUs: sending", () => {
 
 describe("ContactUs: a message that was not sent", () => {
   it.each([
-    [429, C.ERROR_TOO_MANY],
-    [503, C.ERROR_UNAVAILABLE],
-    [502, C.ERROR_UNAVAILABLE],
-    [500, C.ERROR_GENERIC],
-  ])("says what is wrong for a %i, and keeps what was written", async (status, text) => {
+    [429, "Too many messages were sent. Try again later."],
+    [503, "Messages cannot be received right now."],
+    [502, "Your message could not be sent. Try again later."],
+  ])("says what the server said for a %i, and keeps what was written", async (status, text) => {
     const user = userEvent.setup()
-    mockSend.mockRejectedValue(new ApiError(status, "from the server", { message: "from the server" }))
+    mockSend.mockRejectedValue(new ApiError(status, text, { message: text }))
     render(<ContactUs />)
 
     await fillIn(user)
     await user.click(sendButton())
 
     expect(await screen.findByRole("alert")).toHaveTextContent(text)
-    expect(screen.queryByText("from the server")).not.toBeInTheDocument()
     expect(nameBox()).toHaveValue("Sam")
     expect(emailBox()).toHaveValue("sam@example.com")
     expect(messageBox()).toHaveValue("Hello there")
     expect(sendButton()).toBeEnabled()
+  })
+
+  it("gives the general message when the server sent no words", async () => {
+    const user = userEvent.setup()
+    mockSend.mockRejectedValue(new ApiError(500, "x", null))
+    render(<ContactUs />)
+
+    await fillIn(user)
+    await user.click(sendButton())
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(C.ERROR_GENERIC)
   })
 
   it("says that the server could not be reached when there is no answer", async () => {

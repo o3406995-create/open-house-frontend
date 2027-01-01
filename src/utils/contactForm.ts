@@ -1,4 +1,5 @@
 import { ApiError } from "@/api/client"
+import { getApiErrorMessage } from "@/api/errors"
 import type { ApiValidationError, ContactRequest } from "@/api/types"
 import { contactUsConstants as C } from "@/common/constants"
 
@@ -58,15 +59,15 @@ export function serverContactErrors(error: unknown): ContactErrors {
   return errors
 }
 
-// What to tell the visitor when the message was not sent. The server says why in its own words only for a 400; the rest is
-// said here, in words that fit the page: too many messages, cannot be received now, no connection, or something else.
+// What to tell the visitor when the message was not sent. An answer of the server says why in words that were written for
+// this page (too many messages, cannot be received now), so those words are shown; with none, the general message is shown.
+// When there was no answer at all (fetch itself failed), the visitor is told to check the connection.
 export function sendErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {
-    if (error.status === 429) return C.ERROR_TOO_MANY
-    if (error.status === 502 || error.status === 503 || error.status === 504) return C.ERROR_UNAVAILABLE
-    return C.ERROR_GENERIC
+    // An answer without words has only the text that the client makes up ("Request failed with status code ..."), which is not for a visitor
+    const words = (error.data as { message?: unknown } | null)?.message
+    return typeof words === "string" ? getApiErrorMessage(error, C.ERROR_GENERIC) : C.ERROR_GENERIC
   }
 
-  // fetch itself failed: there is no answer at all
   return C.ERROR_NETWORK
 }

@@ -4,6 +4,7 @@ import {
   agentAnalyticsConstants as AN,
   agentDirectoryConstants as AD,
   agentProfileEditConstants as PE,
+  contactUsConstants as CU,
   loginPageConstants as L,
   notificationsConstants as N,
 } from "@/common/constants"
@@ -18,9 +19,8 @@ export type PageWidth = "narrow" | "medium" | "wide" | "plain"
 
 export const DEFAULT_PAGE_WIDTH: PageWidth = "wide"
 
-// These two routes have no constant yet; they are written the same way in src/main.tsx and have to match it
+// This route has no constant yet; it is written the same way in src/main.tsx and has to match it
 const REGISTER_ROUTE = "/register"
-const CONTACT_ROUTE = "/contact-us"
 
 // A route is written with or without the first slash in the constants; matchPath needs it
 const absolute = (route: string) => (route.startsWith("/") ? route : `/${route}`)
@@ -36,7 +36,7 @@ const PAGE_WIDTHS: ReadonlyArray<{ route: string; width: PageWidth }> = [
   { route: PE.ROUTE_PATTERN, width: "narrow" },
   { route: N.ROUTE_PATTERN, width: "narrow" },
   { route: ADM.AGENT_ROUTE_PATTERN, width: "narrow" },
-  { route: CONTACT_ROUTE, width: "narrow" },
+  { route: CU.ROUTE, width: "narrow" },
 
   { route: AD.LIST_ROUTE, width: "medium" },
   { route: ADM.ROUTE_PATTERN, width: "medium" },
